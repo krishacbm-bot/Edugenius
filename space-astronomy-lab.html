@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Space & Astronomy Lab for Schools | DIY Kits, Telescopes & Missions | Edugenius India</title>
+<meta name="description" content="Edugenius Space & Astronomy Lab: Full program with Hardware, DIY Kits, Curriculum, Software, Books & dedicated Teachers for Grades 3–10. GSLV Rockets, Dobsonian Telescopes, 24 sessions, National Competitions. 900+ schools across India.">
+<meta name="keywords" content="space lab for school India, astronomy lab school, DIY space kits school India, telescope school astronomy, GSLV rocket kit school, space program school India, Edugenius space lab, astronomy program CBSE school, space science school India, school space and astronomy lab, Dobsonian telescope school, space competition students India, junior astronomer program India">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Edugenius Softwares LLP">
+<meta property="og:title" content="Space & Astronomy Lab for Schools | Edugenius India">
+<meta property="og:description" content="Full space program — Hardware, DIY Kits, Software, Books & Teachers. Grades 3–10. GSLV Rockets, Dobsonian Telescopes, 24 sessions, National Competitions.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://edugenius.in/space-astronomy-lab/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Edugenius Space & Astronomy Lab for Schools",
+  "description": "Complete space and astronomy program for school students in Grades 3 to 10. Includes hardware, DIY kits, curriculum, software, books and full-time dedicated teachers. Features 24 sessions per grade, GSLV rocket kits, Dobsonian telescopes, space suits, Pragyan rover models, and national and international competitions.",
+  "brand": { "@type": "Brand", "name": "Edugenius" },
+  "offers": { "@type": "Offer", "availability": "https://schema.org/InStock", "priceCurrency": "INR" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "900" }
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --space: #090E1A;
+    --space-mid: #0D1628;
+    --space-card: #111827;
+    --nebula: #1E3A5F;
+    --star-blue: #2563EB;
+    --star-blue-light: #3B82F6;
+    --gold: #F59E0B;
+    --gold-light: #FCD34D;
+    --orange: #EA580C;
+    --orange-light: #F97316;
+    --cyan: #06B6D4;
+    --cyan-light: #22D3EE;
+    --purple: #7C3AED;
+    --bg: #F0F4FF;
+    --white: #FFFFFF;
+    --text: #0B1120;
+    --muted: #4B5E80;
+    --border: #CBD5E1;
+    --border-dark: rgba(255,255,255,0.1);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 999;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%; height: 66px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-mark { width: 36px; height: 36px; border-radius: 9px; background: var(--space); display: flex; align-items: center; justify-content: center;     font-weight: 800; color: #fff; font-size: 17px; }
+  .nav-name {     font-weight: 700; font-size: 19px; color: var(--space); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-link { font-size: 14px; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 7px; transition: all .2s; font-weight: 500; }
+  .nav-link:hover { background: var(--bg); color: var(--space); }
+  .nav-btn { background: var(--space); color: #fff; padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s; }
+  .nav-btn:hover { background: var(--nebula); }
+
+  /* BREADCRUMB */
+  .breadcrumb { padding: 13px 6%; background: var(--white); border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); font-weight: 500; }
+  .breadcrumb a { color: var(--star-blue); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* HERO — deep space */
+  .hero {
+    background: var(--space);
+    padding: 80px 6% 0;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: end;
+    overflow: hidden; min-height: 540px; position: relative;
+  }
+  /* starfield */
+  .hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 22% 55%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 38% 22%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(2px 2px at 61% 78%, rgba(255,220,100,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 35%, rgba(255,255,255,0.55) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 65%, rgba(100,180,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 5% 72%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 18%, rgba(255,220,100,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 14% 90%, rgba(100,180,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 66% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 48%, rgba(255,255,255,0.3) 0%, transparent 100%);
+  }
+  /* nebula glow */
+  .hero::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(37,99,235,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(124,58,237,0.07) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 2; padding-bottom: 60px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 100px; padding: 5px 14px; font-size: 11.5px; font-weight: 600;
+    color: var(--cyan-light); letter-spacing: .07em; margin-bottom: 22px;
+  }
+  .hero h1 {     font-weight: 800; font-size: clamp(30px, 4vw, 54px); color: #fff; line-height: 1.05; margin-bottom: 20px; }
+  .hero h1 em { color: var(--gold-light); font-style: normal; }
+  .hero h1 span { color: var(--cyan-light); }
+  .hero-desc { color: rgba(255,255,255,0.72); font-size: 16px; line-height: 1.8; max-width: 530px; margin-bottom: 32px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 36px; }
+  .chip { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); border-radius: 100px; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.88); }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .cta-primary { background: var(--gold); color: var(--space); padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all .2s; display: inline-block; }
+  .cta-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .cta-ghost { border: 1.5px solid rgba(255,255,255,0.35); color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; transition: all .2s; display: inline-block; }
+  .cta-ghost:hover { background: rgba(255,255,255,0.07); }
+
+  /* HERO VISUAL — solar system */
+  .hero-visual { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: center; }
+  .solar-scene { width: 100%; max-width: 340px; }
+  .orbit-ring {
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; position: relative;
+    margin: 0 auto;
+  }
+  .ring-outer { width: 280px; height: 280px; }
+  .ring-mid { width: 200px; height: 200px; }
+  .ring-inner { width: 130px; height: 130px; }
+  .sun-core { width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle, #FCD34D, #F59E0B 60%, #EA580C); box-shadow: 0 0 30px rgba(245,158,11,0.6), 0 0 60px rgba(245,158,11,0.25); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .planet { position: absolute; border-radius: 50%; }
+  .p1 { width: 18px; height: 18px; background: radial-gradient(circle at 30% 30%, #64B5F6, #1565C0); top: -9px; left: 50%; transform: translateX(-50%); }
+  .p2 { width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #81C784, #2E7D32); right: -11px; top: 50%; transform: translateY(-50%); }
+  .p3 { width: 28px; height: 28px; background: radial-gradient(circle at 30% 30%, #90CAF9, #1565C0); box-shadow: 0 0 10px rgba(33,150,243,0.4); bottom: -14px; left: 50%; transform: translateX(-50%); }
+  .p4 { width: 20px; height: 20px; background: radial-gradient(circle at 30% 30%, #EF9A9A, #B71C1C); left: -10px; top: 50%; transform: translateY(-50%); }
+  .stat-bubble { position: absolute; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 12px; white-space: nowrap; }
+  .stat-bubble .n {     font-size: 16px; font-weight: 800; color: var(--gold-light); }
+  .stat-bubble .l { font-size: 10px; color: rgba(255,255,255,0.55); font-weight: 500; }
+  .sb1 { top: 20px; right: -20px; }
+  .sb2 { bottom: 40px; right: -10px; }
+  .sb3 { bottom: 20px; left: -20px; }
+  .scene-label { text-align: center; padding: 20px 0 0; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: .08em; font-weight: 600; }
+
+  /* GRADE LADDER */
+  .grade-ladder { background: var(--space-mid); border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .grade-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+  .grade-tile { padding: 28px 22px; border-right: 1px solid rgba(255,255,255,0.07); position: relative; }
+  .grade-tile:last-child { border-right: none; }
+  .grade-level-badge { font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 4px 10px; border-radius: 100px; display: inline-block; margin-bottom: 10px; }
+  .grade-tile h3 {     font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+  .grade-tile .grade-num {     font-size: 26px; font-weight: 800; color: var(--gold-light); margin-bottom: 2px; }
+  .grade-meta { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; margin-top: 8px; }
+  .grade-arrow { position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.2); font-size: 18px; z-index: 1; }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--white); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(4,1fr); }
+  .trust-item { text-align: center; padding: 24px 16px; border-right: 1px solid var(--border); }
+  .trust-item:last-child { border-right: none; }
+  .trust-num {     font-size: 28px; font-weight: 800; color: var(--space); }
+  .trust-lbl { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+
+  /* SECTION */
+  section { padding: 72px 6%; }
+  .tag { display: inline-block; background: #DBEAFE; color: var(--star-blue); font-size: 11.5px; font-weight: 700; letter-spacing: .07em; padding: 5px 12px; border-radius: 100px; margin-bottom: 14px; }
+  .section-title {     font-size: clamp(24px, 2.8vw, 38px); font-weight: 700; line-height: 1.2; margin-bottom: 12px; color: var(--text); }
+  .section-sub { color: var(--muted); font-size: 15.5px; line-height: 1.75; max-width: 600px; font-weight: 400; }
+  .section-head { margin-bottom: 48px; }
+  .section-head.center { text-align: center; }
+  .section-head.center .section-sub { margin: 0 auto; }
+
+  /* WHY PROGRAM HELPS */
+  .why-section { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .why-card { border: 1.5px solid var(--border); border-radius: var(--radius); padding: 28px 24px; background: var(--white); transition: all .25s; position: relative; overflow: hidden; }
+  .why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--bar, var(--star-blue)); }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(37,99,235,.1); border-color: var(--star-blue); }
+  .why-icon { font-size: 32px; margin-bottom: 16px; }
+  .why-card h3 {     font-size: 16.5px; font-weight: 700; margin-bottom: 9px; }
+  .why-card p { color: var(--muted); font-size: 14px; line-height: 1.72; }
+
+  /* DIY KITS */
+  .kits-section { background: var(--space); position: relative; overflow: hidden; }
+  .kits-section::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 30% 70%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 30%, rgba(255,220,100,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 85% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 55%, rgba(100,180,255,0.35) 0%, transparent 100%);
+  }
+  .kits-section .tag { background: rgba(255,255,255,0.12); color: var(--cyan-light); }
+  .kits-section .section-title { color: #fff; }
+  .kits-section .section-sub { color: rgba(255,255,255,0.65); }
+  .kits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 40px; }
+  .kit-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding: 24px 20px; transition: all .25s; text-align: center;
+    position: relative;
+  }
+  .kit-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); border-color: rgba(255,220,100,0.3); }
+  .kit-icon { font-size: 36px; margin-bottom: 12px; display: block; filter: drop-shadow(0 2px 8px rgba(245,158,11,0.3)); }
+  .kit-card h4 {     font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.3; }
+  .kit-card p { color: rgba(255,255,255,0.55); font-size: 12.5px; line-height: 1.55; }
+  .kit-grade-badge { display: inline-block; margin-top: 12px; font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 3px 9px; border-radius: 100px; }
+  .kits-note { margin-top: 36px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 24px 28px; display: flex; align-items: center; gap: 20px; }
+  .kits-note-icon { font-size: 36px; flex-shrink: 0; }
+  .kits-note h4 {     font-size: 17px; font-weight: 700; color: var(--gold-light); margin-bottom: 6px; }
+  .kits-note p { color: rgba(255,255,255,0.68); font-size: 14px; line-height: 1.7; }
+
+  /* GRADE PROGRAM TABLE */
+  .program-section { background: var(--bg); }
+  .program-table-wrap { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.05); }
+  .program-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .program-table thead { background: var(--space); }
+  .program-table thead th { color: rgba(255,255,255,.85); padding: 16px 18px; text-align: left; font-weight: 600; font-size: 12.5px; letter-spacing: .03em;     }
+  .program-table thead th.highlight { background: var(--star-blue); color: #fff; }
+  .program-table tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
+  .program-table tbody tr:last-child { border-bottom: none; }
+  .program-table tbody tr:hover { background: #F8FAFF; }
+  .program-table td { padding: 14px 18px; vertical-align: middle; }
+  .program-table td:first-child { color: var(--muted); font-weight: 600; background: #F8FAFF; }
+  .program-table td.highlight { background: #EFF6FF; font-weight: 500; color: var(--star-blue); }
+  .level-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
+  .comp-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--orange); }
+
+  /* IMPLEMENTATION */
+  .impl-section { background: var(--white); }
+  .impl-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .impl-card { border-radius: var(--radius); padding: 30px 26px; border: 1.5px solid var(--border); background: var(--bg); transition: all .2s; }
+  .impl-card:hover { border-color: var(--star-blue); }
+  .impl-card.featured { background: var(--space); border-color: var(--star-blue); }
+  .impl-rec { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .07em; padding: 4px 10px; border-radius: 100px; margin-bottom: 14px; }
+  .impl-card:not(.featured) .impl-rec { background: #DBEAFE; color: var(--star-blue); }
+  .impl-card.featured .impl-rec { background: var(--gold); color: var(--space); }
+  .impl-card h3 {     font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .impl-card:not(.featured) h3 { color: var(--text); }
+  .impl-card.featured h3 { color: #fff; }
+  .impl-card > p { font-size: 13.5px; line-height: 1.7; margin-bottom: 20px; }
+  .impl-card:not(.featured) > p { color: var(--muted); }
+  .impl-card.featured > p { color: rgba(255,255,255,0.72); }
+  .impl-divider { font-size: 11px; font-weight: 700; letter-spacing: .06em; margin-bottom: 10px; }
+  .impl-card:not(.featured) .impl-divider { color: var(--muted); }
+  .impl-card.featured .impl-divider { color: rgba(255,255,255,0.5); }
+  .impl-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+  .impl-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.55; }
+  .impl-list li::before { content: '✓'; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .impl-card:not(.featured) .impl-list li { color: var(--muted); }
+  .impl-card:not(.featured) .impl-list li::before { background: #DBEAFE; color: var(--star-blue); }
+  .impl-card.featured .impl-list li { color: rgba(255,255,255,0.82); }
+  .impl-card.featured .impl-list li::before { background: rgba(255,255,255,0.15); color: var(--gold-light); }
+
+  /* SCHOOL BENEFITS */
+  .benefits-section { background: var(--bg); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .benefit-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 26px 22px; transition: all .2s; }
+  .benefit-card:hover { border-color: var(--star-blue); transform: translateY(-2px); }
+  .benefit-card .ico { font-size: 30px; margin-bottom: 13px; }
+  .benefit-card h4 {     font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
+  .benefit-card p { color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+
+  /* COMPETITIONS */
+  .comp-section { background: linear-gradient(135deg, var(--space) 0%, var(--nebula) 100%); padding: 72px 6%; position: relative; overflow: hidden; }
+  .comp-section::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 60%, rgba(255,220,100,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 40%, rgba(255,255,255,0.45) 0%, transparent 100%),
+      radial-gradient(2px 2px at 90% 80%, rgba(100,180,255,0.4) 0%, transparent 100%);
+  }
+  .comp-section .tag { background: rgba(255,255,255,0.12); color: var(--gold-light); }
+  .comp-section .section-title { color: #fff; }
+  .comp-section .section-sub { color: rgba(255,255,255,0.68); }
+  .comp-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
+  .comp-track { display: flex; flex-direction: column; gap: 14px; }
+  .comp-item { display: flex; align-items: flex-start; gap: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-sm); padding: 18px 20px; transition: all .2s; }
+  .comp-item:hover { background: rgba(255,255,255,0.1); }
+  .comp-item-ico { font-size: 28px; flex-shrink: 0; }
+  .comp-item h4 {     font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+  .comp-item p { color: rgba(255,255,255,0.62); font-size: 13px; line-height: 1.6; }
+  .comp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .comp-stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 24px 20px; text-align: center; }
+  .comp-stat-num {     font-size: 38px; font-weight: 800; color: var(--gold-light); display: block; margin-bottom: 5px; }
+  .comp-stat-lbl { color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 500; }
+
+  /* FAQ + SEO */
+  .faq-section { background: var(--bg); }
+  .faq-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--text); list-style: none; gap: 16px; }
+  .faq-q::-webkit-details-marker { display: none; }
+  details[open] .faq-q { color: var(--star-blue); }
+  .faq-chevron { font-size: 18px; flex-shrink: 0; transition: transform .25s; color: var(--muted); }
+  details[open] .faq-chevron { transform: rotate(45deg); color: var(--star-blue); }
+  .faq-a { padding: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+  .seo-box { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 32px; }
+  .seo-box h3 {     font-size: 19px; font-weight: 700; margin-bottom: 14px; }
+  .seo-box p { color: var(--muted); font-size: 14.5px; line-height: 1.8; margin-bottom: 14px; }
+  .seo-box p:last-child { margin-bottom: 0; }
+
+  /* CONTACT */
+  .contact-section { background: var(--white); padding: 72px 6%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-left h2 {     font-size: 34px; font-weight: 700; margin-bottom: 14px; line-height: 1.2; }
+  .contact-left p { color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 28px; }
+  .c-details { display: flex; flex-direction: column; gap: 13px; }
+  .c-row { display: flex; align-items: center; gap: 13px; }
+  .c-icon { width: 42px; height: 42px; border-radius: 11px; background: #DBEAFE; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .c-row span { font-size: 14.5px; color: var(--text); font-weight: 500; }
+  .contact-form { background: var(--bg); border-radius: var(--radius); padding: 36px; border: 1.5px solid var(--border); }
+  .contact-form h3 {     font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .f-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .f-group label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  .f-group input, .f-group select, .f-group textarea { border: 1.5px solid var(--border); border-radius: 8px; padding: 11px 14px; font-size: 14px; font-family: 'Space Grotesk', sans-serif; color: var(--text); background: var(--white); outline: none; transition: border .2s; width: 100%; font-weight: 500; }
+  .f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: var(--star-blue); }
+  .f-group textarea { resize: vertical; min-height: 76px; }
+  .f-submit { width: 100%; background: var(--space); color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Space Grotesk', sans-serif; transition: background .2s; }
+  .f-submit:hover { background: var(--nebula); }
+
+  /* FOOTER */
+  footer { background: var(--space); padding: 38px 6% 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; border-top: 1px solid rgba(255,255,255,0.07); }
+  .footer-brand {     font-weight: 800; font-size: 20px; color: #fff; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .footer-links a { color: rgba(255,255,255,.45); font-size: 13.5px; text-decoration: none; transition: color .2s; font-weight: 500; }
+  .footer-links a:hover { color: rgba(255,255,255,.9); }
+  .footer-copy { font-size: 12.5px; color: rgba(255,255,255,.3); }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding-bottom: 52px; }
+    .hero-visual { display: none; }
+    .grade-grid { grid-template-columns: repeat(2,1fr); }
+    .trust-bar { grid-template-columns: repeat(2,1fr); }
+    .impl-grid { grid-template-columns: 1fr; }
+    .comp-layout { grid-template-columns: 1fr; }
+    .faq-layout { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; }
+    .program-table { font-size: 12px; }
+    .program-table td, .program-table th { padding: 10px 12px; }
+  }
+  @media (max-width: 600px) {
+    section, .comp-section, .kits-section, .contact-section { padding: 52px 4%; }
+    .hero { padding: 52px 4% 40px; }
+    nav { padding: 0 4%; }
+    .f-row { grid-template-columns: 1fr; }
+    .grade-grid { grid-template-columns: 1fr 1fr; }
+    .comp-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="/">
+    <div class="nav-mark">EG</div>
+    <span class="nav-name">Edugenius</span>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="/#products">All Products</a>
+    <a class="nav-link" href="/innovation-lab/">Innovation Lab</a>
+    <a class="nav-btn" href="#contact">Get a Demo</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<!-- <nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a> › <a href="/#products">Products</a> › Space &amp; Astronomy Lab
+</nav> -->
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">🚀 SPACE &amp; ASTRONOMY LAB · EDUGENIUS</div>
+    <h1>Launch Every Child<br>Into the <em>Universe</em><br>of <span>Space Science</span></h1>
+    <p class="hero-desc">India's most complete school space program — Hardware, DIY Kits, Curriculum, Software, Books and full-time dedicated Teachers — for students from Grade 3 to Grade 10. Build rockets. Study stars. Win national competitions.</p>
+    <div class="hero-chips">
+      <span class="chip">🛸 6 DIY Kits per Grade</span>
+      <span class="chip">🔭 Dobsonian Telescope</span>
+      <span class="chip">🚀 GSLV Rocket Kits</span>
+      <span class="chip">24 Sessions per Year</span>
+      <span class="chip">🏆 National Competitions</span>
+      <span class="chip">👩‍🏫 Full-Time Teachers</span>
+    </div>
+    <div class="hero-ctas">
+      <a class="cta-primary" href="#contact">Request a Free Demo →</a>
+      <a class="cta-ghost" href="#program">View Grade Program</a>
+    </div>
+  </div>
+
+  <!-- Solar system visual -->
+  <div class="hero-visual">
+    <div class="solar-scene">
+      <div style="position:relative;width:280px;margin:0 auto;">
+        <div class="orbit-ring ring-outer">
+          <div class="orbit-ring ring-mid">
+            <div class="orbit-ring ring-inner">
+              <div class="sun-core">☀️</div>
+              <div class="planet p1"></div>
+              <div class="planet p2"></div>
+            </div>
+            <div class="planet p3"></div>
+            <div class="planet p4"></div>
+          </div>
+        </div>
+        <div class="stat-bubble sb1"><div class="n">24</div><div class="l">Sessions/yr</div></div>
+        <div class="stat-bubble sb2"><div class="n">6</div><div class="l">DIY Kits</div></div>
+        <div class="stat-bubble sb3"><div class="n">Gr 3–10</div><div class="l">Coverage</div></div>
+      </div>
+      <div class="scene-label">SPACE &amp; ASTRONOMY LAB · EDUGENIUS</div>
+    </div>
+  </div>
+</header>
+
+<!-- GRADE LADDER -->
+<div class="grade-ladder">
+  <div class="grade-grid">
+    <div class="grade-tile">
+      <div class="grade-level-badge" style="background:rgba(245,158,11,0.2);color:#FCD34D;">LEVEL 1</div>
+      <div class="grade-num">3</div>
+      <h3>Young Scientist L1</h3>
+      <div class="grade-meta">24 sessions · 6 DIY kits<br>4 Classroom + 2 Workshop</div>
+      <span class="grade-arrow">›</span>
+    </div>
+    <div class="grade-tile">
+      <div class="grade-level-badge" style="background:rgba(6,182,212,0.2);color:#22D3EE;">LEVEL 2</div>
+      <div class="grade-num">4–5</div>
+      <h3>Young Scientist L2</h3>
+      <div class="grade-meta">24 sessions · 6 DIY kits<br>4 Classroom + 2 Workshop</div>
+      <span class="grade-arrow">›</span>
+    </div>
+    <div class="grade-tile">
+      <div class="grade-level-badge" style="background:rgba(124,58,237,0.2);color:#A78BFA;">LEVEL 3</div>
+      <div class="grade-num">6–8</div>
+      <h3>Junior Scientist L1</h3>
+      <div class="grade-meta">24 sessions · 6 DIY kits<br>4 Classroom + 2 Workshop</div>
+      <span class="grade-arrow">›</span>
+    </div>
+    <div class="grade-tile">
+      <div class="grade-level-badge" style="background:rgba(234,88,12,0.2);color:#FB923C;">LEVEL 4</div>
+      <div class="grade-num">9–10</div>
+      <h3>Senior Scientist L1</h3>
+      <div class="grade-meta">24 sessions · 6 DIY kits<br>4 Classroom + 3 Workshop</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-num">900+</div><div class="trust-lbl">Schools Across India</div></div>
+  <div class="trust-item"><div class="trust-num">24</div><div class="trust-lbl">Sessions Per Grade Per Year</div></div>
+  <div class="trust-item"><div class="trust-num">6</div><div class="trust-lbl">DIY Kits Per Grade</div></div>
+  <div class="trust-item"><div class="trust-num">Gr 3–10</div><div class="trust-lbl">Full Grade Ladder</div></div>
+</div>
+
+<!-- WHY THIS PROGRAM HELPS -->
+<section class="why-section fade-in" id="why">
+  <div class="section-head">
+    <span class="tag">HOW THIS PROGRAM HELPS CHILDREN</span>
+    <h2 class="section-title">More Than Stargazing — A Complete Scientific Mindset</h2>
+    <p class="section-sub">The Edugenius Space &amp; Astronomy Lab is the only school program in India that combines real hardware, hands-on kits, dedicated teachers and national competitions into one complete annual journey for every grade.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card" style="--bar:#2563EB;">
+      <div class="why-icon">🔭</div>
+      <h3>Teaches Astronomical Research Processes</h3>
+      <p>Students don't just learn about space — they learn how space scientists think and work. Observation, hypothesis, experimentation and documentation are built into every session, giving students genuine research methodology from Grade 3 onwards.</p>
+    </div>
+    <div class="why-card" style="--bar:#7C3AED;">
+      <div class="why-icon">🧠</div>
+      <h3>Promotes Critical Thinking &amp; Deep Understanding</h3>
+      <p>Space science is inherently cross-disciplinary — combining physics, mathematics, chemistry and geography. This interdisciplinary exposure builds a deeper, more connected understanding of science than any single-subject approach can achieve.</p>
+    </div>
+    <div class="why-card" style="--bar:#EA580C;">
+      <div class="why-icon">🛠️</div>
+      <h3>Fosters Analytical Thinking Through Practical Experiments</h3>
+      <p>With 24 structured sessions and 6 hands-on DIY kits per grade, every concept is immediately tested in practice. Students build, measure, observe and conclude — turning abstract science into lived experience.</p>
+    </div>
+    <div class="why-card" style="--bar:#06B6D4;">
+      <div class="why-icon">🎤</div>
+      <h3>Encourages Project Creation &amp; Presentation</h3>
+      <p>Mid-term and end-term project assessments require students to design, build and present their own space projects. This builds confidence in public presentation and structured scientific argument — skills valued far beyond the classroom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIY KITS SHOWCASE -->
+<section class="kits-section fade-in" id="kits">
+  <div class="section-head">
+    <span class="tag">DIY KITS — HANDS-ON HARDWARE</span>
+    <h2 class="section-title">Build Real Space Technology.<br>Not Just Read About It.</h2>
+    <p class="section-sub">Every kit is a physical, buildable model of real space technology — from India's own ISRO missions to international space programs. Students build with their hands and understand with their minds.</p>
+  </div>
+  <div class="kits-grid">
+    <div class="kit-card">
+      <span class="kit-icon">🚀</span>
+      <h4>GSLV Rocket</h4>
+      <p>India's own heavy-lift launch vehicle — students build a scale model and learn rocket propulsion, staging and orbital mechanics</p>
+      <div class="kit-grade-badge" style="background:rgba(245,158,11,0.2);color:#FCD34D;">Grade 3+</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">🧑‍🚀</span>
+      <h4>Space Suit Model</h4>
+      <p>Understanding the life-support engineering behind a spacesuit — pressure, temperature, oxygen and radiation protection</p>
+      <div class="kit-grade-badge" style="background:rgba(245,158,11,0.2);color:#FCD34D;">Grade 3+</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">🤖</span>
+      <h4>Pragyan Rover</h4>
+      <p>India's Chandrayaan-3 moon rover recreated as a buildable DIY kit — mechanisms, sensors and lunar terrain navigation</p>
+      <div class="kit-grade-badge" style="background:rgba(6,182,212,0.2);color:#22D3EE;">Grade 4–5</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">🔭</span>
+      <h4>Dobsonian Telescope</h4>
+      <p>Students assemble and use a functional Dobsonian reflector telescope for actual stargazing sessions and planetary observation</p>
+      <div class="kit-grade-badge" style="background:rgba(6,182,212,0.2);color:#22D3EE;">Grade 4–5</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">☀️</span>
+      <h4>Sundial</h4>
+      <p>Ancient astronomical timekeeping device — understanding Earth's rotation, solar angles and the history of measuring time</p>
+      <div class="kit-grade-badge" style="background:rgba(245,158,11,0.2);color:#FCD34D;">Grade 3+</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">⚖️</span>
+      <h4>Cosmic Weight Explorer</h4>
+      <p>Calculates and demonstrates weight under different planetary gravities — making gravitational physics tangible and memorable</p>
+      <div class="kit-grade-badge" style="background:rgba(124,58,237,0.2);color:#A78BFA;">Grade 6–8</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">✈️</span>
+      <h4>Glider Model</h4>
+      <p>Aerodynamics and lift principles modelled through a precision glider build — linking aviation science to space travel</p>
+      <div class="kit-grade-badge" style="background:rgba(245,158,11,0.2);color:#FCD34D;">Grade 3+</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">🛸</span>
+      <h4>SSLV Rocket</h4>
+      <p>India's Small Satellite Launch Vehicle — smaller, faster, commercial rocketry and the future of low-cost space access</p>
+      <div class="kit-grade-badge" style="background:rgba(124,58,237,0.2);color:#A78BFA;">Grade 6–8</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">🛰️</span>
+      <h4>CubeSat</h4>
+      <p>Build a miniaturised satellite — the technology behind India's student-built satellites and the commercial space revolution</p>
+      <div class="kit-grade-badge" style="background:rgba(234,88,12,0.2);color:#FB923C;">Grade 9–10</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">🔬</span>
+      <h4>Equatorial Reflector Telescope</h4>
+      <p>Advanced telescope with equatorial tracking mount — precise observation of deep-sky objects and planetary surfaces</p>
+      <div class="kit-grade-badge" style="background:rgba(234,88,12,0.2);color:#FB923C;">Grade 9–10</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">💡</span>
+      <h4>Rocket Inside Out</h4>
+      <p>Internal anatomy of a rocket — propellant systems, guidance, payload fairing and combustion chambers built as a cross-section model</p>
+      <div class="kit-grade-badge" style="background:rgba(124,58,237,0.2);color:#A78BFA;">Grade 6–8</div>
+    </div>
+    <div class="kit-card">
+      <span class="kit-icon">📡</span>
+      <h4>GSAT Communication Module</h4>
+      <p>India's geostationary communication satellites — signal relay, transponders and how satellites power TV, internet and GPS</p>
+      <div class="kit-grade-badge" style="background:rgba(234,88,12,0.2);color:#FB923C;">Grade 9–10</div>
+    </div>
+  </div>
+  <div class="kits-note">
+    <div class="kits-note-icon">🎒</div>
+    <div>
+      <h4>6 Kits Per Grade — 4 Classroom Kits + 2 Workshop Kits</h4>
+      <p>Each grade receives 6 DIY kits annually — 4 Classroom Kits used during regular sessions and 2 Workshop Kits for deeper, project-based builds. Grade 9–10 receives 3 Workshop Kits. All kits are packaged, labelled and ready to use from the first session — no additional materials needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GRADE PROGRAM TABLE -->
+<section class="program-section fade-in" id="program">
+  <div class="section-head">
+    <span class="tag">COMPLETE GRADE PROGRAM</span>
+    <h2 class="section-title">A Structured 8-Year Journey Through Space Science</h2>
+    <p class="section-sub">Each grade level is a distinct progression — more complex concepts, more advanced kits, and a higher scientist level. Students graduate from one level and are promoted to the next automatically.</p>
+  </div>
+  <div class="program-table-wrap">
+    <table class="program-table">
+      <thead>
+        <tr>
+          <th>Program Detail</th>
+          <th class="highlight">Grade 3<br>Young Scientist L1</th>
+          <th>Grade 4–5<br>Young Scientist L2</th>
+          <th>Grade 6–8<br>Junior Scientist L1</th>
+          <th>Grade 9–10<br>Senior Scientist L1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sessions Per Year</td>
+          <td class="highlight">24 sessions</td>
+          <td>24 sessions</td>
+          <td>24 sessions</td>
+          <td>24 sessions</td>
+        </tr>
+        <tr>
+          <td>Total DIY Kits</td>
+          <td class="highlight">6 kits</td>
+          <td>6 kits</td>
+          <td>6 kits</td>
+          <td>6 kits</td>
+        </tr>
+        <tr>
+          <td>Classroom Kits</td>
+          <td class="highlight">4 kits</td>
+          <td>4 kits</td>
+          <td>4 kits</td>
+          <td>4 kits</td>
+        </tr>
+        <tr>
+          <td>Workshop Kits</td>
+          <td class="highlight">2 kits</td>
+          <td>2 kits</td>
+          <td>2 kits</td>
+          <td>3 kits</td>
+        </tr>
+        <tr>
+          <td>Assessments Per Year</td>
+          <td class="highlight">2 assessments</td>
+          <td>2 assessments</td>
+          <td>2 assessments</td>
+          <td>2 assessments</td>
+        </tr>
+        <tr>
+          <td>Assessment Types</td>
+          <td class="highlight">Mid Term + End Term</td>
+          <td>Mid Term + End Term</td>
+          <td>Mid Term + End Term</td>
+          <td>Mid Term + End Term</td>
+        </tr>
+        <tr>
+          <td>Project Work</td>
+          <td class="highlight">✓ Included</td>
+          <td>✓ Included</td>
+          <td>✓ Included</td>
+          <td>✓ Included</td>
+        </tr>
+        <tr>
+          <td>On Graduation</td>
+          <td class="highlight">→ Young Scientist L2</td>
+          <td>→ Young Scientist L3</td>
+          <td>→ Junior Scientist L2</td>
+          <td>→ Senior Scientist L2</td>
+        </tr>
+        <tr>
+          <td>Competitions</td>
+          <td class="highlight"><span class="comp-tag">🏆 National &amp; International</span></td>
+          <td><span class="comp-tag">🏆 National &amp; International</span></td>
+          <td><span class="comp-tag">🏆 National &amp; International</span></td>
+          <td><span class="comp-tag">🏆 Competitions + Internships</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- IMPLEMENTATION -->
+<section class="impl-section fade-in" id="implementation">
+  <div class="section-head center">
+    <span class="tag">IMPLEMENTATION PROPOSALS</span>
+    <h2 class="section-title">Three Ways to Get the Space Lab in Your School</h2>
+    <p class="section-sub">Whether you want kits-only, an existing setup upgrade, or a fully new dedicated lab — Edugenius has a clear proposal for each path.</p>
+  </div>
+  <div class="impl-grid">
+    <div class="impl-card">
+      <span class="impl-rec">PROPOSAL 1</span>
+      <h3>Kits &amp; Training Only</h3>
+      <p>Your school provides the infrastructure — computers, room and furniture. Edugenius delivers the kits, curriculum, software and teacher training. Fastest to start.</p>
+      <div class="impl-divider">SCHOOL PROVIDES</div>
+      <ul class="impl-list">
+        <li>Computers, monitors, webcams</li>
+        <li>Required electrical wiring</li>
+        <li>Round tables, chairs, room decor</li>
+        <li>Existing classroom space</li>
+      </ul>
+      <div class="impl-divider">EDUGENIUS PROVIDES</div>
+      <ul class="impl-list">
+        <li>All DIY kits &amp; tools per grade</li>
+        <li>Curriculum, books &amp; lesson plans</li>
+        <li>Learning software &amp; LMS access</li>
+        <li>Training for existing teachers</li>
+        <li>Yearly kit upgrades</li>
+      </ul>
+    </div>
+
+    <div class="impl-card featured">
+      <span class="impl-rec">⭐ PROPOSAL 2 — RECOMMENDED</span>
+      <h3>Existing Setup + Dedicated Teacher</h3>
+      <p>Use your existing school infrastructure. Edugenius adds a full-time dedicated space science teacher stationed at your school — the most cost-effective upgrade path.</p>
+      <div class="impl-divider">SCHOOL PROVIDES</div>
+      <ul class="impl-list">
+        <li>Existing computers &amp; lab room</li>
+        <li>Basic furniture &amp; electrical setup</li>
+      </ul>
+      <div class="impl-divider">EDUGENIUS PROVIDES</div>
+      <ul class="impl-list">
+        <li>Full-time dedicated astronomy teacher</li>
+        <li>All DIY kits, tools &amp; curriculum</li>
+        <li>Learning software &amp; LMS</li>
+        <li>Books for all enrolled students</li>
+        <li>Yearly program upgrades with kits</li>
+        <li>National &amp; international competition access</li>
+        <li>Mid-term &amp; end-term assessments</li>
+      </ul>
+    </div>
+
+    <div class="impl-card">
+      <span class="impl-rec">PROPOSAL 3</span>
+      <h3>Full End-to-End Lab Setup</h3>
+      <p>Edugenius designs and delivers a brand-new, fully equipped Space &amp; Astronomy Lab — hardware, furniture, kits, software and a dedicated teacher from Day 1.</p>
+      <div class="impl-divider">EDUGENIUS PROVIDES EVERYTHING</div>
+      <ul class="impl-list">
+        <li>Computers, monitors &amp; webcams</li>
+        <li>Headsets for all students</li>
+        <li>Required electrical wiring &amp; fittings</li>
+        <li>Round tables, chairs, room decor</li>
+        <li>Computer table &amp; storage</li>
+        <li>Full-time dedicated teacher</li>
+        <li>All kits, curriculum &amp; books</li>
+        <li>Learning software &amp; LMS</li>
+        <li>Yearly program &amp; kit upgrades</li>
+        <li>Competition registrations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOL BENEFITS -->
+<section class="benefits-section fade-in" id="benefits">
+  <div class="section-head center">
+    <span class="tag">WHY SCHOOLS CHOOSE EDUGENIUS SPACE LAB</span>
+    <h2 class="section-title">Five Reasons This Program Stands Apart</h2>
+    <p class="section-sub">The Edugenius Space &amp; Astronomy Lab is not a science class add-on. It is a structured, proven program built from the ground up for Indian school students.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="ico">🧪</div>
+      <h4>Experiential Approach</h4>
+      <p>Every concept is taught through doing — building, observing and experimenting. Not a single session is purely lecture-based. Students learn space science the way scientists learn it: hands-on and hypothesis-driven.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="ico">🎯</div>
+      <h4>Engaging Activities</h4>
+      <p>From building a Pragyan rover to assembling a working telescope to launching a model GSLV rocket — every session has a physical activity that makes concepts impossible to forget.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="ico">👩‍🏫</div>
+      <h4>Experienced, Dedicated Educators</h4>
+      <p>Edugenius provides full-time dedicated space science teachers — specialists in astronomy education, not repurposed general science teachers. They run every session, manage every kit and guide every project.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="ico">🏆</div>
+      <h4>Proven Success</h4>
+      <p>Schools with the Edugenius Space Lab regularly place students in national and international space competitions. The structured progression from Young Scientist to Senior Scientist builds real competitive capability over years.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="ico">🌟</div>
+      <h4>Unique Program — No Equivalent in India</h4>
+      <p>No other school EdTech provider offers this combination: real hardware kits modelled on ISRO missions, dedicated full-time teachers, structured multi-year progression and national competition access — all in one program.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIONS -->
+<section class="comp-section fade-in" id="competitions">
+  <div class="section-head center">
+    <span class="tag">NATIONAL &amp; INTERNATIONAL COMPETITIONS</span>
+    <h2 class="section-title">Take Students Beyond the School Stage</h2>
+    <p class="section-sub">Every grade level comes with access to national and international space and astronomy competitions — giving students a real goal, a real audience and a real chance at recognition.</p>
+  </div>
+  <div class="comp-layout">
+    <div class="comp-track">
+      <div class="comp-item">
+        <div class="comp-item-ico">🏆</div>
+        <div>
+          <h4>National Space Competitions</h4>
+          <p>Students from Grade 3 upwards participate in national-level space science competitions — from model rocket building to planetary science quizzes and space mission design challenges.</p>
+        </div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-item-ico">🌍</div>
+        <div>
+          <h4>International Competitions</h4>
+          <p>Top-performing students are guided toward international astronomy Olympiads and space agency competitions — India's student space community on a global stage.</p>
+        </div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-item-ico">🎓</div>
+        <div>
+          <h4>Internships &amp; Industrial Visits (Grade 9–10)</h4>
+          <p>Senior Scientist students have access to internship opportunities and industrial visits at aerospace and science institutions — giving real-world exposure to space careers beyond school.</p>
+        </div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-item-ico">📊</div>
+        <div>
+          <h4>Mid-Term &amp; End-Term Assessments</h4>
+          <p>Structured twice-yearly assessments with project presentations build the habit of scientific communication. Students present their space projects before teachers, peers and sometimes external judges.</p>
+        </div>
+      </div>
+    </div>
+    <div class="comp-stats">
+      <div class="comp-stat"><span class="comp-stat-num">24</span><div class="comp-stat-lbl">Sessions per grade per year</div></div>
+      <div class="comp-stat"><span class="comp-stat-num">6</span><div class="comp-stat-lbl">Hands-on DIY kits per grade</div></div>
+      <div class="comp-stat"><span class="comp-stat-num">8</span><div class="comp-stat-lbl">Years of structured progression (Gr 3–10)</div></div>
+      <div class="comp-stat"><span class="comp-stat-num">🚀</span><div class="comp-stat-lbl">National &amp; international competitions every year</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + SEO -->
+<section class="faq-section fade-in" id="faq">
+  <div class="section-head">
+    <span class="tag">FREQUENTLY ASKED QUESTIONS</span>
+    <h2 class="section-title">What Schools Ask About the Space &amp; Astronomy Lab</h2>
+  </div>
+  <div class="faq-layout">
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary class="faq-q">Do we need a separate room for the Space Lab? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">Not necessarily. Proposal 1 and Proposal 2 are designed to work within your existing school infrastructure — a regular classroom or computer lab can host sessions. For Proposal 3, Edugenius sets up a fully dedicated Space &amp; Astronomy Lab room with custom furniture, storage and room décor. Schools that want a visible, impressive lab space opt for Proposal 3; schools that want to start quickly and cost-effectively choose Proposal 1 or 2.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Who teaches the Space Lab sessions? Do we need to train our own teachers? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">Edugenius provides full-time dedicated space science teachers who are stationed at your school and run every session. In Proposal 1, training is provided to existing school teachers. In Proposals 2 and 3, a full-time Edugenius educator joins your school staff — so your science teachers are not burdened with additional preparation or specialist knowledge. The dedicated teacher manages all kits, assessments, competition registrations and project guidance.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Are the DIY kits safe for children? <span class="faq-fumary">+</span></summary>
+        <p class="faq-a">Yes. All DIY kits are designed for school use and are age-appropriate for the grade they are assigned to. Kits are pre-packaged with all materials, instructions and safety guidance included. The dedicated Edugenius teacher supervises every build session. There are no hazardous chemicals, sharp tools or electrical components beyond age-appropriate school science. The kits comply with educational safety standards.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">What happens after Grade 10? Can students continue? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">The program is designed as a continuous progression — after Grade 10 (Senior Scientist Level 1), students are promoted to Senior Scientist Level 2, which opens access to internship opportunities and industrial visits to aerospace institutions. The program is built to grow with students throughout their school years, creating a cohort of genuinely skilled young space scientists by the time they reach Grade 12.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">How does the national competition work? Who qualifies? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">Every grade level — from Grade 3 onwards — is eligible for national and international space competitions. The Edugenius teacher guides students through competition preparation as part of the regular program. Competition registration, preparation materials and mentorship are included in the program. Top-performing schools and students are recognised at national events, and the best may represent India at international competitions.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Is this program aligned to the CBSE or State Board science curriculum? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">Yes. While the Space &amp; Astronomy Lab is a beyond-curriculum enrichment program — meaning it goes significantly deeper than standard textbook content — every topic covered directly reinforces concepts taught in CBSE, ICSE and State Board science syllabi. Rocketry reinforces physics of motion. Telescopes reinforce optics. Planetary science reinforces geography and earth science. Teachers consistently report improved science performance in board exams among Space Lab students.</p>
+      </details>
+
+    </div>
+
+    <div class="seo-box">
+      <h3>Space &amp; Astronomy Labs for Schools in India — Why Now</h3>
+      <p>ISRO's Chandrayaan-3 mission and the successful landing of the Pragyan rover in 2023 ignited a generation of young Indians with curiosity about space. For the first time, space science feels within reach — not just for scientists, but for school students across the country. The Edugenius Space &amp; Astronomy Lab is built to capture this momentum and channel it into structured, lasting learning.</p>
+      <p>India currently has a critical shortage of space scientists, aerospace engineers and astronomy educators. The pipeline begins in schools — and right now, almost no Indian school offers a structured, multi-year space science program. The Edugenius Space Lab changes this by giving students from Grade 3 a continuous eight-year journey through space science, with real hardware, real teachers and real competition exposure.</p>
+      <p>Schools in Mumbai, Pune, Delhi, Hyderabad, Bengaluru, Ahmedabad, Chennai and across India's Tier-2 cities have implemented the Edugenius Space Lab. Principals report a consistent pattern: students who were disengaged in standard science class become the most excited participants in the Space Lab. Parents value the visible, tangible output — a child who comes home with a GSLV rocket model they built themselves is a child who remembers physics forever.</p>
+      <p>Whether your school is CBSE, ICSE, State Board or IB, the Space &amp; Astronomy Lab integrates seamlessly with your existing timetable. It does not compete with the curriculum — it enriches it. And with three flexible implementation proposals, every school can find a model that fits their budget, infrastructure and ambition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section fade-in" id="contact">
+  <div class="contact-left">
+    <span class="tag">BOOK A FREE DEMO</span>
+    <h2>Launch Your School's Space Program Today</h2>
+    <p>Our team will visit your school, demonstrate the DIY kits, show the curriculum in action and recommend the right proposal for your school's infrastructure and goals — completely free, no commitment.</p>
+    <div class="c-details">
+      <div class="c-row"><div class="c-icon">📞</div><span>+91-9326866901 / +91-7045171262</span></div>
+      <div class="c-row"><div class="c-icon">✉️</div><span>Business@edugenius.in</span></div>
+      <div class="c-row"><div class="c-icon">📍</div><span>62A Maker Tower F, Cuffe Parade, Mumbai – 400005</span></div>
+      <div class="c-row"><div class="c-icon">🌐</div><span>www.edugenius.in</span></div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3>Request a Demo — Space &amp; Astronomy Lab</h3>
+    <div class="f-row">
+      <div class="f-group">
+        <label>School Name</label>
+        <input type="text" placeholder="Your school name">
+      </div>
+      <div class="f-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Principal / Director">
+      </div>
+    </div>
+    <div class="f-row">
+      <div class="f-group">
+        <label>Phone</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="f-group">
+        <label>City / State</label>
+        <input type="text" placeholder="Mumbai, Maharashtra">
+      </div>
+    </div>
+    <div class="f-group">
+      <label>Which Grades Would Be Enrolled?</label>
+      <select>
+        <option>Grade 3 only</option>
+        <option>Grades 3–5</option>
+        <option>Grades 3–8</option>
+        <option>Grades 3–10 (Full Program)</option>
+        <option>Grades 6–10 only</option>
+        <option>Not decided yet</option>
+      </select>
+    </div>
+    <div class="f-group">
+      <label>Preferred Implementation</label>
+      <select>
+        <option>Proposal 1 — Kits &amp; Training Only</option>
+        <option>Proposal 2 — Existing Setup + Dedicated Teacher</option>
+        <option>Proposal 3 — Full End-to-End Lab Setup</option>
+        <option>Not sure — need guidance</option>
+      </select>
+    </div>
+    <div class="f-group">
+      <label>Do You Have Existing Computer Infrastructure?</label>
+      <select>
+        <option>Yes — dedicated computer lab available</option>
+        <option>Partial — some computers available</option>
+        <option>No — need full setup</option>
+      </select>
+    </div>
+    <div class="f-group">
+      <label>Message (Optional)</label>
+      <textarea placeholder="Tell us about your school's space or STEM goals, or any specific questions about the kits and program…"></textarea>
+    </div>
+    <button class="f-submit">Launch Our Space Program →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Edugenius</div>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/smart-classroom/">Smart Classroom</a>
+    <a href="/3d-maths-science-labs/">3D Science Lab</a>
+    <a href="/vr-lab/">VR Lab</a>
+    <a href="/e-library-language-lab/">E-Library</a>
+    <a href="/innovation-lab/">Innovation Lab</a>
+    <a href="/contact-simple/">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2025 Edugenius Softwares LLP · Mumbai, India</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

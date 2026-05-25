@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edugenius — Transforming Schools with Future-Ready Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0B1628;
+    --navy-2:  #112240;
+    --navy-3:  #1A3456;
+    --blue:    #1E6FD9;
+    --blue-lt: #3B8AF0;
+    --gold:    #E8A234;
+    --gold-lt: #F5BE6A;
+    --teal:    #0EA5C9;
+    --teal-lt: #38BDF8;
+    --white:   #FFFFFF;
+    --off:     #F4F7FC;
+    --slate:   #8AA0BF;
+    --border:  #1E3A5F;
+    --radius:  14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 500;
+    height: 100px;
+    background: rgba(245, 247, 250, 0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(30, 111, 217, 0.18);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    animation: navSlide 0.5s ease-out;
+  }
+
+  @keyframes navSlide {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+
+  .nav-logo-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 20px;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo-mark img{
+    width: 100px;
+    height: 70px;
+    object-fit: contain;
+
+}
+
+  .nav-logo-text span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+
+  .nav-links a {
+    color: rgba(0, 0, 0, 0.7);
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    padding: 7px 13px; border-radius: 7px;
+    transition: all 0.25s ease;
+  }
+
+  .nav-links a:hover {
+    color: #0d182a;
+    background: rgba(70, 11, 231, 0.08);
+  }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: var(--white); padding: 9px 20px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(30,111,217,0.35);
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,111,217,0.5);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 90px 5% 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+    min-height: 580px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(30,111,217,0.22) 0%, transparent 65%);
+    pointer-events: none;
+    animation: glowPulse 8s ease-in-out infinite;
+  }
+
+  .hero-bg-glow-2 {
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(14,165,201,0.15) 0%, transparent 65%);
+    pointer-events: none;
+    animation: glowPulse 11s ease-in-out infinite reverse;
+  }
+
+  @keyframes glowPulse {
+    0%,100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.08); }
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(30,111,217,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,111,217,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(30,111,217,0.14);
+    border: 1px solid rgba(30,111,217,0.35);
+    border-radius: 100px; padding: 7px 16px;
+    font-size: 12px; font-weight: 600; color: var(--teal-lt);
+    letter-spacing: 0.06em; margin-bottom: 24px;
+    animation: fadeUp 0.7s ease-out both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal);
+    animation: dotBlink 2s ease-in-out infinite;
+  }
+
+  @keyframes dotBlink {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(14,165,201,0.5); }
+    50%      { opacity: 0.8; box-shadow: 0 0 0 5px rgba(14,165,201,0); }
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s ease-out 0.15s both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: var(--slate);
+    font-size: 16px; line-height: 1.75;
+    margin-bottom: 36px; max-width: 460px;
+    animation: fadeUp 0.7s ease-out 0.3s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp 0.7s ease-out 0.45s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: var(--white); padding: 14px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: none; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(30,111,217,0.35);
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(30,111,217,0.5);
+  }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 13px 26px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.35);
+    transform: translateY(-2px);
+  }
+
+  /* Hero stats grid */
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s ease-out 0.2s both;
+  }
+
+  .hero-stat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 26px 22px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-stat::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .hero-stat:hover::before { transform: scaleX(1); }
+
+  .hero-stat:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(30,111,217,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+
+  .hero-stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 38px; font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .hero-stat .num span { color: var(--gold); }
+  .hero-stat .lbl { color: var(--slate); font-size: 13px; margin-top: 6px; font-weight: 500; }
+
+  @keyframes fadeUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--navy-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 5%;
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+  }
+
+  .stat-item {
+    text-align: center; padding: 16px 20px;
+    border-right: 1px solid var(--border);
+    transition: background 0.3s ease;
+  }
+
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(30,111,217,0.06); }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 36px; font-weight: 800;
+    background: linear-gradient(135deg, var(--white), var(--teal-lt));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-lbl { color: var(--slate); font-size: 13px; margin-top: 5px; font-weight: 500; }
+
+  /* ── SHARED SECTIONS ── */
+  section { padding: 88px 5%; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--teal);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 18px; height: 2px;
+    background: var(--teal);
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 14px;
+    color: var(--navy);
+  }
+
+  .section-sub {
+    color: #546E7A;
+    font-size: 16px; line-height: 1.75; max-width: 540px;
+  }
+
+  .section-head { margin-bottom: 52px; }
+  .section-head.center { text-align: center; }
+  .section-head.center .section-sub { margin: 0 auto; }
+  .section-head.center .section-label { justify-content: center; }
+  .section-head.center .section-label::before { display: none; }
+  .section-head.center .section-label::after {
+    content: '';
+    width: 18px; height: 2px;
+    background: var(--teal);
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-section { background:#dddfe3 }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 22px; }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid #DDE5EF;
+    border-radius: var(--radius);
+    padding: 30px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .product-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .product-card:hover::after { transform: scaleX(1);  }
+
+  .product-card:hover {
+    transform: translateY(-12px);
+    border-color: rgba(30,111,217,0.25);
+    box-shadow: 0 16px 40px rgba(30,111,217,0.1);
+  }
+
+  .product-icon-wrap {
+    width: 52px; height: 52px; border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(30,111,217,0.1), rgba(14,165,201,0.1));
+    transition: all 0.3s ease;
+  }
+
+  .product-card:hover .product-icon-wrap {
+    background: linear-gradient(135deg, rgba(30,111,217,0.18), rgba(14,165,201,0.18));
+    transform: scale(1.08) rotate(4deg);
+  }
+
+  .product-icon-wrap svg { width: 26px; height: 26px; }
+
+  .product-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px;
+  }
+
+  .product-card p { color: #5A7080; font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
+
+  .product-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+
+  .tag {
+    background: rgba(30,111,217,0.07);
+    color: var(--blue);
+    font-size: 11px; font-weight: 600;
+    padding: 5px 11px; border-radius: 100px;
+    border: 1px solid rgba(30,111,217,0.15);
+    letter-spacing: 0.03em;
+    transition: all 0.25s ease;
+  }
+
+  .tag:hover {
+    background: rgba(30,111,217,0.14);
+    border-color: rgba(30,111,217,0.3);
+  }
+
+  .product-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--blue); font-size: 13px; font-weight: 700;
+    text-decoration: none; transition: gap 0.25s ease;
+  }
+
+  .product-link:hover { gap: 10px; }
+
+  /* ── WHY SECTION ── */
+  .why-section { background: var(--navy); }
+  .why-section .section-title { color: var(--white); }
+  .why-section .section-sub { color: var(--slate); }
+
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 20px; }
+
+  .why-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: all 0.3s ease;
+  }
+
+  .why-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(30,111,217,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+  }
+
+  .why-icon-box {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(30,111,217,0.15);
+    border: 1px solid rgba(30,111,217,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .why-card:hover .why-icon-box {
+    background: rgba(30,111,217,0.28);
+    transform: scale(1.08);
+  }
+
+  .why-icon-box svg { width: 22px; height: 22px; }
+
+  .why-card h4 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .why-card p { color: var(--slate); font-size: 13px; line-height: 1.65; }
+
+  /* ── MODELS SECTION ── */
+  .impl-section { background: var(--off); }
+  .impl-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+
+  .impl-card {
+    border-radius: 18px; padding: 36px 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .impl-card:hover { transform: translateY(-8px); }
+
+  .impl-card.contractual {
+    background: linear-gradient(150deg, var(--navy-2), var(--navy-3));
+    border: 1px solid rgba(30,111,217,0.35);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.18);
+  }
+
+  .impl-card.contractual:hover {
+    box-shadow: 0 20px 50px rgba(30,111,217,0.25);
+  }
+
+  .impl-card.onetime {
+    background: var(--white);
+    border: 1.5px solid #DDE5EF;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .impl-card.onetime:hover {
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    border-color: rgba(30,111,217,0.25);
+  }
+
+  .impl-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .contractual .impl-badge {
+    background: rgba(14,165,201,0.2);
+    color: var(--teal-lt);
+    border: 1px solid rgba(14,165,201,0.3);
+  }
+
+  .onetime .impl-badge {
+    background: rgba(30,111,217,0.08);
+    color: var(--blue);
+    border: 1px solid rgba(30,111,217,0.2);
+  }
+
+  .impl-card h3 { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+  .contractual h3 { color: var(--white); }
+  .onetime h3 { color: var(--navy); }
+
+  .impl-card > p { font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+  .contractual > p { color: var(--slate); }
+  .onetime > p { color: #546E7A; }
+
+  .impl-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+
+  .impl-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; font-weight: 500;
+  }
+
+  .impl-list li .check {
+    width: 18px; height: 18px; border-radius: 50%;
+    flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .contractual .impl-list li { color: rgba(255,255,255,0.85); }
+  .contractual .impl-list li .check { background: rgba(14,165,201,0.2); }
+  .contractual .impl-list li .check svg { color: var(--teal-lt); }
+
+  .onetime .impl-list li { color: var(--navy); }
+  .onetime .impl-list li .check { background: rgba(30,111,217,0.1); }
+  .onetime .impl-list li .check svg { color: var(--blue); }
+
+  .impl-note {
+    margin-top: 26px; padding: 13px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+  }
+
+  .contractual .impl-note { background: rgba(14,165,201,0.12); color: var(--teal-lt); border: 1px solid rgba(14,165,201,0.2); }
+  .onetime .impl-note { background: rgba(232,162,52,0.1); color: #B07A1A; border: 1px solid rgba(232,162,52,0.25); }
+
+  /* ── TESTIMONIALS ── */
+  .testi-section { background: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 22px; }
+
+  .testi-card {
+    background: var(--off);
+    border: 1px solid #DDE5EF;
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .testi-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    border-radius: var(--radius) var(--radius) 0 0;
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+    transform-origin: left;
+  }
+
+  .testi-card:hover::before { transform: scaleX(1); }
+
+  .testi-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(30,111,217,0.22);
+    box-shadow: 0 14px 36px rgba(30,111,217,0.09);
+  }
+
+  .stars {
+    display: flex; gap: 3px; margin-bottom: 16px;
+  }
+
+  .stars svg { width: 15px; height: 15px; fill: var(--gold); }
+
+  .testi-quote-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 56px; line-height: 0.8;
+    color: var(--blue);
+    opacity: 0.2;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .testi-card > p {
+    color: #3A4F60;
+    font-size: 15px; line-height: 1.72;
+    margin-bottom: 22px; font-style: italic;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--white); font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 700; font-size: 14px; color: var(--navy); }
+  .testi-role { color: #7090A0; font-size: 12px; }
+
+  /* ── CLIENTS ── */
+  .clients-section { background: var(--navy-2); text-align: center; }
+  .clients-section .section-title { color: var(--white); }
+  .clients-section .section-sub { color: var(--slate); }
+
+  .clients-logos {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 10px;
+    margin-top: 8px;
+  }
+
+  .client-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 10px 22px;
+    font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75);
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .client-pill:hover {
+    background: rgba(30,111,217,0.15);
+    border-color: rgba(30,111,217,0.4);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    background: var(--white);
+    padding: 88px 5%;
+  }
+
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .contact-left .section-title { color: var(--navy); }
+  .contact-left .section-sub { color: #546E7A; margin-bottom: 36px; }
+
+  .contact-info-list { display: flex; flex-direction: column; gap: 18px; }
+
+  .contact-info-item {
+    display: flex; align-items: center; gap: 16px;
+    transition: transform 0.25s ease;
+  }
+
+  .contact-info-item:hover { transform: translateX(5px); }
+
+  .ci-icon {
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(30,111,217,0.08);
+    border: 1px solid rgba(30,111,217,0.18);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s ease;
+  }
+
+  .contact-info-item:hover .ci-icon {
+    background: rgba(30,111,217,0.16);
+  }
+
+  .ci-icon svg { width: 20px; height: 20px; }
+
+  .ci-text { font-size: 14px; font-weight: 500; color: var(--navy); }
+
+  .contact-form {
+    background: var(--off);
+    border: 1px solid #DDE5EF;
+    border-radius: 20px; padding: 38px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  }
+
+  .contact-form h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--navy); margin-bottom: 28px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .form-group {
+    display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;
+  }
+
+  .form-group label { font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid #D0DAE8;
+    border-radius: 9px; padding: 12px 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; color: var(--navy);
+    background: var(--white);
+    outline: none; transition: all 0.25s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(30,111,217,0.12);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: var(--white); border: none; border-radius: 10px;
+    padding: 14px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(30,111,217,0.3);
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(30,111,217,0.45);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 64px 5% 32px;
+    color: var(--slate);
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 44px; margin-bottom: 44px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 22px;
+    color: var(--white); margin-bottom: 12px;
+  }
+
+  .footer-brand-name span { color: var(--gold); }
+
+  .footer-desc { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+
+  .footer-socials { display: flex; gap: 10px; }
+
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--slate);
+    font-size: 13px; font-weight: 700;
+    transition: all 0.25s ease;
+  }
+
+  .social-btn:hover {
+    background: rgba(30,111,217,0.25);
+    border-color: rgba(30,111,217,0.5);
+    color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  .footer-col h5 { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-col ul a {
+    color: var(--slate); text-decoration: none; font-size: 14px;
+    transition: all 0.25s ease;
+    display: inline-block;
+  }
+
+  .footer-col ul a:hover { color: var(--white); transform: translateX(3px); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding: 70px 5% 60px; }
+    .hero-stats { grid-template-columns: repeat(2,1fr); }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .hero-stats { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+  }
+  
+.demo-overlay {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(11, 22, 40, 0.72);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: overlayFadeIn 0.3s ease-out both;
+}
+@keyframes overlayFadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+.demo-modal {
+  background: #fff;
+  border-radius: 24px;
+  padding: 52px 40px 44px;
+  max-width: 440px; width: 100%;
+  text-align: center;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.35);
+  animation: modalBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  position: relative;
+}
+@keyframes modalBounceIn {
+  from { transform: scale(0.7) translateY(40px); opacity: 0; }
+  to   { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+.demo-modal-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  margin: 0 auto 22px;
+  display: flex; align-items: center; justify-content: center;
+  animation: iconPop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.15s both;
+}
+@keyframes iconPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.demo-modal-icon.success {
+  background: linear-gradient(135deg, #e8f4ff, #d0f0fa);
+  border: 2px solid rgba(30,111,217,0.2);
+  box-shadow: 0 0 0 0 rgba(30,111,217,0.25);
+  animation: iconPop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.15s both,
+             iconPulse 2s ease-in-out 0.8s infinite;
+}
+@keyframes iconPulse {
+  0%,100% { box-shadow: 0 0 0 0   rgba(30,111,217,0.25); }
+  50%     { box-shadow: 0 0 0 14px rgba(30,111,217,0);    }
+}
+
+.demo-modal-icon.error {
+  background: linear-gradient(135deg, #fff2f2, #ffe0e0);
+  border: 2px solid rgba(220,50,50,0.2);
+}
+
+.demo-modal-icon svg { width: 38px; height: 38px; }
+
+.demo-modal h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 800;
+  color: #0B1628; margin-bottom: 10px;
+  animation: fadeUp 0.5s ease-out 0.25s both;
+}
+
+.demo-modal p {
+  color: #546E7A; font-size: 15px; line-height: 1.7;
+  margin-bottom: 28px;
+  animation: fadeUp 0.5s ease-out 0.35s both;
+}
+
+.demo-modal-details {
+  background: #f4f7fc;
+  border: 1px solid #dde5ef;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px; color: #3A4F60;
+  margin-bottom: 26px;
+  text-align: left;
+  animation: fadeUp 0.5s ease-out 0.4s both;
+}
+
+.demo-modal-details strong { color: #0B1628; }
+
+.demo-modal-close {
+  background: linear-gradient(135deg, #1E6FD9, #0EA5C9);
+  color: #fff; border: none; border-radius: 10px;
+  padding: 13px 36px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(30,111,217,0.3);
+  transition: all 0.25s ease;
+  animation: fadeUp 0.5s ease-out 0.45s both;
+}
+.demo-modal-close:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(30,111,217,0.45);
+}
+
+.demo-modal-close.error-btn {
+  background: linear-gradient(135deg, #e05050, #c0392b);
+  box-shadow: 0 6px 20px rgba(200,50,50,0.3);
+}
+.footer-brand-name img{
+    width: 200px;
+    height: 90px;
+    object-fit: contain;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-mark">
+      <img src="images/edugenius-logo.webp">
+    </div>
+   
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#innovation">Innovation Lab</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Get a Demo</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow-2"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Pan India Presence &nbsp;·&nbsp; 900+ Schools
+    </div>
+    <h1>Future-Ready <em>EdTech</em> for Every Indian School</h1>
+    <p>Edugenius Softwares LLP transforms classrooms with Smart Panels, 3D Labs, VR, AI &amp; Coding, Space Labs and more — end-to-end, trusted by 900+ schools.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#contact">Request a Demo
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn-outline" href="#products">Explore Products</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">900<span>+</span></div>
+      <div class="lbl">Satisfied Schools</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">500<span>K+</span></div>
+      <div class="lbl">Happy Students</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">10<span>K+</span></div>
+      <div class="lbl">Trained Teachers</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">Pan<span></span></div>
+      <div class="lbl">India Presence</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">1,900+</div>
+    <div class="stat-lbl">Schools Served</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30,000+</div>
+    <div class="stat-lbl">Smart Classrooms</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1.25 Lakh+</div>
+    <div class="stat-lbl">Teachers Trained</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1.5 Mn+</div>
+    <div class="stat-lbl">Students Impacted</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-head">
+    <div class="section-label">OUR OFFERINGS</div>
+    <h2 class="section-title">Complete EdTech Solutions<br>Under One Roof</h2>
+    <p class="section-sub">From Smart Classrooms to Space Labs — every product is end-to-end, board-aligned, and backed by dedicated support.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+      <h3>Smart Classroom</h3>
+      <p>AI-powered Interactive Flat Panels (65", 75", 86") with built-in Android &amp; Windows, 20-touch toughened glass, e-learning content KG–12, and 6-year warranty.</p>
+      <div class="product-tags">
+        <span class="tag">AI Panel</span>
+        <span class="tag">KG to 12</span>
+        <span class="tag">All Boards</span>
+        <span class="tag">6-Yr Warranty</span>
+      </div>
+      <a class="product-link" href="smart-classroom.html">Learn more
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>
+        </svg>
+      </div>
+      <h3>Interactive 3D Maths &amp; Science Lab</h3>
+      <p>3D content covering Maths, Physics, Chemistry and Biology (KG–10). Includes 3D Projector, Screen &amp; Glasses. Aligned to CBSE, ICSE, State, IB &amp; Cambridge.</p>
+      <div class="product-tags">
+        <span class="tag">3D Simulations</span>
+        <span class="tag">Real-Life Practicals</span>
+        <span class="tag">Quizzes</span>
+        <span class="tag">5-Yr Warranty</span>
+      </div>
+      <a class="product-link" href="3d-maths-science-lab.html">Learn more
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+      </div>
+      <h3>E-Library &amp; Language Lab</h3>
+      <p>Vast digital library with animated e-books, e-newspapers, magazines, audio books, AI Story Writing software, and LSRW-focused language lab — for KG to 10+.</p>
+      <div class="product-tags">
+        <span class="tag">Animated E-Books</span>
+        <span class="tag">AI Story Writing</span>
+        <span class="tag">Language Lab</span>
+        <span class="tag">Home Access</span>
+      </div>
+      <a class="product-link" href="e-library-language-lab.html">Learn more
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="product-card" id="innovation">
+      <div class="product-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+      </div>
+      <h3>Virtual Reality Lab</h3>
+      <p>Immersive VR experiences for Chemistry, Physics, Biology, Environmental Science and Historical Tours. Cloud-based, offline capable, syllabus-aligned with multilingual audio.</p>
+      <div class="product-tags">
+        <span class="tag">Immersive VR</span>
+        <span class="tag">Multi-Language</span>
+        <span class="tag">Cloud + Offline</span>
+        <span class="tag">Safe Labs</span>
+      </div>
+      <a class="product-link" href="#contact">Learn more
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+        </svg>
+      </div>
+      <h3>Space &amp; Astronomy Lab</h3>
+      <p>Full Space &amp; Astronomy program with Hardware + Kits + Software + Books + Teachers. Covers grades 3–10 with missions, DIY kits, GSLV rockets, Dobsonian telescopes and more.</p>
+      <div class="product-tags">
+        <span class="tag">DIY Kits</span>
+        <span class="tag">Telescopes</span>
+        <span class="tag">National Competitions</span>
+        <span class="tag">Full Teachers</span>
+      </div>
+      <a class="product-link" href="#contact">Learn more
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 17h8"/>
+        </svg>
+      </div>
+      <h3>AI Skill Lab — Innovation Lab</h3>
+      <p>Multi-year innovation program: AI &amp; Coding, Robotics &amp; Electronics, Drone &amp; Aerodynamics, 3D Printing, Young MBA, Financial Literacy, Space &amp; Astronomy — KG to grade 10.</p>
+      <div class="product-tags">
+        <span class="tag">Robotics</span>
+        <span class="tag">AI &amp; Coding</span>
+        <span class="tag">Young MBA</span>
+        <span class="tag">Drones</span>
+      </div>
+      <a class="product-link" href="#contact">Learn more
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why-section" id="why">
+  <div class="section-head center">
+    <div class="section-label">WHY EDUGENIUS</div>
+    <h2 class="section-title">Built on Trust. Backed by Results.</h2>
+    <p class="section-sub">6 reasons why 900+ schools across India choose Edugenius.</p>
+  </div>
+  <div class="why-grid">
+
+    <div class="why-card">
+      <div class="why-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B8AF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <h4>Proven Track Record</h4>
+      <p>Years of expertise with 900+ schools and 500,000+ happy students across India.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B8AF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h4>Built on Trust</h4>
+      <p>Trusted by schools, parents and teachers. Reliable hardware with long warranties.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B8AF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <h4>End-to-End Solution</h4>
+      <p>From hardware setup to teacher training — one vendor, single point of responsibility.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B8AF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+        </svg>
+      </div>
+      <h4>Continuous Innovation</h4>
+      <p>Yearly upgrades keep content fresh. Programs evolve so students are always engaged.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B8AF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+      <h4>All Board Aligned</h4>
+      <p>Content aligned to CBSE, ICSE, State Board, IB and Cambridge curricula.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B8AF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h4>Dependable &amp; Committed</h4>
+      <p>Dedicated person at school, regular engineer visits, and responsive support.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODELS -->
+<section class="impl-section" id="pricing">
+  <div class="section-head center">
+    <div class="section-label">FLEXIBLE MODELS</div>
+    <h2 class="section-title">Two Ways to Get Started</h2>
+    <p class="section-sub">Whether your school prefers an all-inclusive contract or a one-time purchase, we have a model that works.</p>
+  </div>
+  <div class="impl-grid">
+
+    <div class="impl-card contractual">
+      <span class="impl-badge">RECOMMENDED</span>
+      <h3>Contractual Model</h3>
+      <p>Zero upfront capital. Edugenius handles everything — hardware, software, maintenance, and support — under one contract.</p>
+      <ul class="impl-list">
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          End-to-end setup by Edugenius
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Software included with yearly upgrades
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Full maintenance &amp; training covered
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Dedicated person at school
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Unlimited teacher training
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          6-year warranty on Smart Classrooms
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Engineer visits &amp; quarterly reports
+        </li>
+      </ul>
+      <div class="impl-note">One vendor. One responsibility. Flexible yearly payments.</div>
+    </div>
+
+    <div class="impl-card onetime">
+      <span class="impl-badge">ONE-TIME PURCHASE</span>
+      <h3>Hardware Purchase Model</h3>
+      <p>School owns the hardware upfront. Can use existing infrastructure. Software and services available separately.</p>
+      <ul class="impl-list">
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Hardware purchased by school
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Existing infrastructure can be reused
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Software charged year-on-year
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Maintenance as per scope
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Limited teacher training
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          1-year hardware warranty
+        </li>
+        <li>
+          <span class="check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Engineer visits charged separately
+        </li>
+      </ul>
+      <div class="impl-note">Best for schools with existing infrastructure</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="section-head center">
+    <div class="section-label">SCHOOL REVIEWS</div>
+    <h2 class="section-title">What Schools Say About Us</h2>
+    <p class="section-sub">Real feedback from principals and teachers across India.</p>
+  </div>
+  <div class="testi-grid">
+
+    <div class="testi-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      </div>
+      <span class="testi-quote-mark">"</span>
+      <p>The 3D Science Lab has completely transformed how our students experience Biology and Chemistry. Children who were afraid of labs now look forward to every session.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RS</div>
+        <div>
+          <div class="testi-name">Dr. Reena Sharma</div>
+          <div class="testi-role">Principal, Delhi Public School</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      </div>
+      <span class="testi-quote-mark">"</span>
+      <p>Edugenius's contractual model gave us peace of mind. We didn't worry about maintenance, software updates or training — they handled everything seamlessly.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PM</div>
+        <div>
+          <div class="testi-name">Priya Mathur</div>
+          <div class="testi-role">Director, Vidya Mandir School</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      </div>
+      <span class="testi-quote-mark">"</span>
+      <p>Our students built actual drones and coded robots in grade 5. Parents were amazed. The Innovation Lab has made our school stand out in the region.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <div class="testi-name">Arun Kumar</div>
+          <div class="testi-role">Head of Academics, Ryan International</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients-section">
+  <div class="section-head center">
+    <div class="section-label">ESTEEMED CLIENTS</div>
+    <h2 class="section-title">Trusted by Schools Across India</h2>
+    <p class="section-sub">Serving 900+ schools from KG to Class 12 across multiple boards and states.</p>
+  </div>
+  <div class="clients-logos">
+    <div class="client-pill">Ryan International</div>
+    <div class="client-pill">Delhi Public School</div>
+    <div class="client-pill">Vidya Mandir</div>
+    <div class="client-pill">Orchid International</div>
+    <div class="client-pill">St. Xavier's</div>
+    <div class="client-pill">Cambridge International</div>
+    <div class="client-pill">New Era School</div>
+    <div class="client-pill">Presidency School</div>
+    <div class="client-pill">The Doon School</div>
+    <div class="client-pill">+ 891 more schools</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label">GET IN TOUCH</div>
+      <h2 class="section-title">Ready to Transform Your School?</h2>
+      <p class="section-sub">Talk to our experts today. We'll design the right EdTech solution for your school's unique needs and budget — no pressure, just answers.</p>
+      <div class="contact-info-list">
+        <div class="contact-info-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <span class="ci-text">+91-9326866901 / +91-7045171262</span>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <span class="ci-text">Business@edugenius.in</span>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <span class="ci-text">www.edugenius.in</span>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <span class="ci-text">62A / 66 Maker Tower F, Cuffe Parade, Mumbai – 400005</span>
+        </div>
+      </div>
+    </div>
+
+  <form class="contact-form" action="save-demo.php" method="POST">
+
+  <h3>Request a Free Demo</h3>
+
+  <div class="form-row">
+
+    <div class="form-group">
+      <label>School Name</label>
+      <input 
+        type="text"
+        name="school_name"
+        placeholder="Your school name"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label>Your Name</label>
+      <input 
+        type="text"
+        name="person_name"
+        placeholder="Principal / Director"
+        required
+      >
+    </div>
+
+  </div>
+
+  <div class="form-row">
+
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input 
+        type="tel"
+        name="phone"
+        placeholder="+91 XXXXX XXXXX"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label>City / State</label>
+      <input 
+        type="text"
+        name="city_state"
+        placeholder="Mumbai, Maharashtra"
+      >
+    </div>
+
+  </div>
+
+  <div class="form-group">
+
+    <label>Product of Interest</label>
+
+    <select name="product_interest">
+
+      <option>Smart Classroom</option>
+
+      <option>3D Maths &amp; Science Lab</option>
+
+      <option>VR Lab</option>
+
+      <option>AI Skill / Innovation Lab</option>
+
+      <option>E-Library &amp; Language Lab</option>
+
+      <option>Space &amp; Astronomy Lab</option>
+
+      <option>All Products</option>
+
+    </select>
+
+  </div>
+
+  <div class="form-group">
+
+    <label>Message (Optional)</label>
+
+    <textarea
+      name="message"
+      placeholder="Tell us about your school and requirements..."
+    ></textarea>
+
+  </div>
+
+  <button type="submit" class="form-submit">
+    Send Demo Request
+  </button>
+
+</form>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+    <div class="footer-brand-name">
+  <img src="images/edugenius-logo.webp" alt="Edugenius Logo">
+</div>
+      <p class="footer-desc">Transforming schools with future-ready technology. Trusted by 900+ schools across India — from Smart Classrooms to Space Labs.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="https://www.facebook.com/EdugeniusSoftwaresLLP/" target="_blank">f</a>
+        <a class="social-btn" href="https://www.instagram.com/edugenius_softwares/" target="_blank">ig</a>
+        <a class="social-btn" href="https://www.linkedin.com/company/edugenius-softwares-llp" target="_blank">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#products">Smart Classroom</a></li>
+        <li><a href="#products">3D Science Lab</a></li>
+        <li><a href="#products">E-Library &amp; Language Lab</a></li>
+        <li><a href="#products">VR Lab</a></li>
+        <li><a href="#products">Space &amp; Astronomy</a></li>
+        <li><a href="#products">AI Skill Lab</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919326866901">+91-9326866901</a></li>
+        <li><a href="mailto:Business@edugenius.in">Business@edugenius.in</a></li>
+        <li><a href="#">Mumbai, India</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Edugenius Softwares LLP. All rights reserved.</span>
+    <span>Made with care for Indian Education</span>
+  </div>
+</footer>
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('submitted');
+    if (!status) return;
+
+    // Clean URL so refreshing doesn't re-show modal
+    history.replaceState(null, '', window.location.pathname + '#contact');
+
+    const isSuccess = status === '1';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'demo-overlay';
+    overlay.innerHTML = isSuccess ? `
+      <div class="demo-modal">
+        <div class="demo-modal-icon success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#sg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1E6FD9"/>
+                <stop offset="100%" stop-color="#0EA5C9"/>
+              </linearGradient>
+            </defs>
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2>Demo Request Sent! 🎉</h2>
+        <p>Thank you! Our team will reach out to you within <strong>24 hours</strong> to schedule your personalised free demo.</p>
+        <div class="demo-modal-details">
+          <strong>What happens next?</strong><br>
+          Our education consultant will call you to understand your school's needs and set up a live demo at your convenience.
+        </div>
+        <button class="demo-modal-close" onclick="this.closest('.demo-overlay').remove()">
+          Got it, thanks! →
+        </button>
+      </div>
+    ` : `
+      <div class="demo-modal">
+        <div class="demo-modal-icon error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e05050" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h2>Something went wrong</h2>
+        <p>We couldn't save your request. Please try again or contact us directly at <strong>Business@edugenius.in</strong></p>
+        <button class="demo-modal-close error-btn" onclick="this.closest('.demo-overlay').remove(); document.getElementById('contact').scrollIntoView()">
+          Try Again
+        </button>
+      </div>
+    `;
+
+    // Close on backdrop click
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) overlay.remove();
+    });
+
+    document.body.appendChild(overlay);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Edugenius | Transforming Education Across India | EdTech Leader</title>
+<meta name="description" content="Edugenius Softwares LLP: Transforming school education with innovative EdTech solutions. 900+ schools, 500,000+ students, 10,000+ trained teachers. Pan-India EdTech leader.">
+<meta name="keywords" content="Edugenius about us, EdTech company India, school technology solutions, education innovation, digital learning">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Edugenius Softwares LLP">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Edugenius Softwares LLP",
+  "url": "https://edugenius.in",
+  "logo": "https://edugenius.in/logo.png",
+  "description": "EdTech company transforming school education with innovative digital learning solutions.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "62A Maker Tower F, Cuffe Parade",
+    "addressLocality": "Mumbai",
+    "addressRegion": "Maharashtra",
+    "postalCode": "400005",
+    "addressCountry": "IN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-9326866901",
+    "contactType": "Sales"
+  }
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #0B1628;
+    --navy-2: #112240;
+    --navy-3: #1A3456;
+    --gold: #E8A234;
+    --gold-lt: #F5BE6A;
+    --teal: #0EA5C9;
+    --teal-lt: #38BDF8;
+    --white: #FFFFFF;
+    --off: #F4F7FC;
+    --slate: #8AA0BF;
+    --border-lt: #DDE5EF;
+    --radius: 14px;
+    --accent: #059669;
+    --accent-lt: #10B981;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 500;
+    height: 66px;
+    background: rgba(245,247,250,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(30,111,217,0.18);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    animation: navSlide 0.5s ease-out;
+  }
+  @keyframes navSlide {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-mark { width: 36px; height: 36px; border-radius: 9px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 16px; }
+  .nav-name { font-weight: 700; font-size: 19px; color: var(--navy); }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a { color: rgba(0,0,0,0.7); text-decoration: none; font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 7px; transition: all 0.25s; }
+  .nav-links a:hover { background: rgba(5,150,105,0.08); }
+  .nav-cta { background: linear-gradient(135deg, var(--accent), var(--accent-lt)); color: #fff; padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 16px rgba(5,150,105,0.35); transition: all 0.25s; }
+  .nav-cta:hover { transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 120px 5% 80px;
+    text-align: center;
+    position: relative; overflow: hidden;
+    min-height: 600px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .hero-glow {
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(5,150,105,0.15) 0%, transparent 65%);
+    pointer-events: none; animation: glowPulse 9s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%,100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(5,150,105,0.15);
+    border: 1px solid rgba(5,150,105,0.4);
+    border-radius: 100px; padding: 7px 16px;
+    font-size: 12px; font-weight: 600; color: #6EE7B7;
+    letter-spacing: 0.06em; margin-bottom: 24px;
+    animation: fadeUp 0.7s ease-out both;
+  }
+  .badge-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent-lt);
+    animation: dotBlink 2s ease-in-out infinite;
+  }
+  @keyframes dotBlink {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 5px rgba(16,185,129,0); }
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(38px,5vw,56px); font-weight: 800;
+    color: var(--white); line-height: 1.1; margin-bottom: 20px;
+    animation: fadeUp 0.7s ease-out 0.15s both;
+  }
+  .hero h1 em {
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    font-style: italic;
+  }
+  .hero p {
+    color: var(--slate); font-size: 16px; line-height: 1.75;
+    margin-bottom: 32px; max-width: 600px;
+    animation: fadeUp 0.7s ease-out 0.3s both;
+  }
+
+  @keyframes fadeUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── STATS SECTION ── */
+  .stats-strip {
+    background: linear-gradient(90deg, var(--accent), var(--accent-lt));
+    display: grid; grid-template-columns: repeat(4,1fr);
+    padding: 0;
+  }
+  .stat-tile {
+    text-align: center; padding: 40px 24px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    transition: background 0.3s;
+  }
+  .stat-tile:last-child { border-right: none; }
+  .stat-tile:hover { background: rgba(255,255,255,0.08); }
+  .stat-num {
+    font-family: 'Fraunces', serif; font-size: 42px; font-weight: 800;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .stat-lbl { color: rgba(255,255,255,0.85); font-size: 14px; font-weight: 600; }
+
+  /* ── SECTIONS ── */
+  section { padding: 88px 5%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--accent-lt); margin-bottom: 14px; text-transform: uppercase;
+  }
+  .section-label::before {
+    content: ''; width: 18px; height: 2px; background: var(--accent-lt);
+    border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px,3vw,44px); font-weight: 800; line-height: 1.15;
+    margin-bottom: 14px; color: var(--navy);
+  }
+  .section-sub { color: #546E7A; font-size: 16px; line-height: 1.75; max-width: 600px; }
+  .section-head { margin-bottom: 52px; }
+  .section-head.center { text-align: center; }
+  .section-head.center .section-sub { margin: 0 auto; }
+
+  /* ── ABOUT SECTION ── */
+  .about-section { background: #e9e9e9; background-image: radial-gradient(circle at 80% 30%, rgba(5,150,105,0.05) 0%, transparent 50%); }
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .about-content h2 { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+  .about-content p { color: #546E7A; font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
+  .about-content ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .about-content li { display: flex; align-items: center; gap: 12px; color: #546E7A; font-size: 14px; }
+  .about-content li::before { content: '✓'; color: var(--accent); font-weight: 800; font-size: 16px; }
+
+  .about-visual {
+    background: linear-gradient(135deg, var(--navy-2), var(--navy-3));
+    border-radius: var(--radius); padding: 40px; text-align: center;
+  }
+  .about-visual h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 28px; }
+  .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .value-card {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(5,150,105,0.3);
+    border-radius: 12px; padding: 20px; text-align: center;
+    transition: all 0.3s;
+  }
+  .value-card:hover { background: rgba(5,150,105,0.15); transform: translateY(-4px); }
+  .value-icon { font-size: 28px; margin-bottom: 10px; }
+  .value-card h4 { color: var(--white); font-size: 14px; font-weight: 700; }
+  .value-card p { color: rgba(255,255,255,0.65); font-size: 12px; margin-top: 6px; line-height: 1.5; }
+
+  /* ── PRODUCTS GRID ── */
+  .products-section { background: #e9e9e9; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .product-card {
+    background: var(--white); border: 1.5px solid var(--border-lt);
+    border-radius: var(--radius); padding: 28px;
+    position: relative; overflow: hidden; transition: all 0.3s;
+  }
+  .product-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-lt));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+  }
+  .product-card:hover::after { transform: scaleX(1); }
+  .product-card:hover { transform: translateY(-8px); border-color: rgba(5,150,105,0.25); box-shadow: 0 16px 40px rgba(5,150,105,0.1); }
+  .product-icon { font-size: 32px; margin-bottom: 16px; }
+  .product-card h3 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+  .product-card p { color: #546E7A; font-size: 13px; line-height: 1.6; }
+
+  /* ── MISSION SECTION ── */
+  .mission-section { background: var(--navy); }
+  .mission-section .section-title { color: var(--white); }
+  .mission-section .section-sub { color: var(--slate); }
+
+  .mission-content { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .mission-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(5,150,105,0.25);
+    border-radius: var(--radius); padding: 32px; transition: all 0.3s;
+  }
+  .mission-card:hover { background: rgba(5,150,105,0.12); transform: translateX(8px); border-color: rgba(5,150,105,0.5); }
+  .mission-card h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+  .mission-card p { color: var(--slate); font-size: 15px; line-height: 1.75; }
+
+  /* ── TEAM/REACH SECTION ── */
+  .reach-section { background: #e9e9e9; }
+  .reach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .reach-card {
+    background: var(--white); border: 1.5px solid var(--border-lt);
+    border-radius: var(--radius); padding: 32px; text-align: center;
+    transition: all 0.3s;
+  }
+  .reach-card:hover { border-color: rgba(5,150,105,0.25); transform: translateY(-6px); box-shadow: 0 12px 32px rgba(5,150,105,0.1); }
+  .reach-num { font-family: 'Fraunces', serif; font-size: 44px; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+  .reach-label { color: #546E7A; font-size: 14px; font-weight: 600; }
+
+  /* ── CTA SECTION ── */
+  .cta-section { background: linear-gradient(135deg, var(--navy), var(--navy-3)); padding: 72px 5%; text-align: center; }
+  .cta-section h2 { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  .cta-section p { color: var(--slate); font-size: 16px; margin-bottom: 32px; }
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent-lt));
+    color: var(--white); padding: 14px 32px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 20px rgba(5,150,105,0.4); transition: all 0.3s;
+  }
+  .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(5,150,105,0.55); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); border-top: 1px solid rgba(5,150,105,0.2);
+    padding: 60px 5% 32px; color: var(--slate);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 44px; margin-bottom: 44px; }
+  .footer-brand { font-family: 'Fraunces', serif; font-weight: 800; font-size: 22px; color: var(--white); margin-bottom: 12px; }
+  .footer-desc { font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+  .footer-col h5 { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { color: var(--slate); text-decoration: none; font-size: 14px; transition: all 0.25s; }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; font-size: 13px; color: rgba(255,255,255,0.35); text-align: center; }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .about-layout { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: repeat(2,1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .mission-card { padding: 24px; }
+  }
+  @media (max-width: 620px) {
+    .stats-strip { grid-template-columns: 1fr; }
+    .stat-tile { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .stat-tile:last-child { border-bottom: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    section { padding: 52px 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/">
+    <div class="nav-mark">EG</div>
+    <span class="nav-name">Edugenius</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#products">Products</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="/#contact">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      ABOUT EDUGENIUS
+    </div>
+    <h1>Transforming Education <br>Across <em>India</em></h1>
+    <p>At Edugenius, we believe education is not just our business — it's our purpose. We're committed to transforming the learning experience for students through innovative, future-ready solutions that work.</p>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-tile"><div class="stat-num">900+</div><div class="stat-lbl">Schools Partnering With Us</div></div>
+  <div class="stat-tile"><div class="stat-num">500K+</div><div class="stat-lbl">Happy Students & Learners</div></div>
+  <div class="stat-tile"><div class="stat-num">10K+</div><div class="stat-lbl">Trained Educators</div></div>
+  <div class="stat-tile"><div class="stat-num">Pan India</div><div class="stat-lbl">Presence & Support</div></div>
+</div>
+
+<!-- ABOUT US SECTION -->
+<section class="about-section fade-in">
+  <div class="about-layout">
+    <div class="about-content">
+      <div class="section-label">WHO WE ARE</div>
+      <h2>Education Experts with a Vision</h2>
+      <p>Edugenius Softwares LLP is India's leading EdTech company, trusted by schools across the country. Backed by years of expertise and deep understanding of Indian education, we design solutions that actually work in the classroom.</p>
+      <p>Our mission is simple: help every student learn better, teachers teach smarter, and schools excel with confidence.</p>
+      <ul>
+        <li>Innovative, research-backed learning solutions</li>
+        <li>End-to-end support from deployment to daily operations</li>
+        <li>Proven track record with 900+ schools</li>
+        <li>Continuous innovation and product evolution</li>
+        <li>Pan-India presence and 24/7 support</li>
+      </ul>
+    </div>
+    <div class="about-visual">
+      <h3>Our Core Values</h3>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <h4>Innovation</h4>
+          <p>Constantly reimagining how students learn</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Trust</h4>
+          <p>Built on reliability and transparency</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <h4>Impact</h4>
+          <p>Measurable outcomes for schools</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">♻️</div>
+          <h4>Commitment</h4>
+          <p>Dedicated to long-term partnerships</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION SECTION -->
+<section class="mission-section fade-in">
+  <div class="section-head center">
+    <div class="section-label">OUR PURPOSE</div>
+    <h2 class="section-title">Why We Exist</h2>
+    <p class="section-sub">Edugenius is driven by a single belief: that technology, when designed thoughtfully, can transform education.</p>
+  </div>
+  <div class="mission-content">
+    <div class="mission-card">
+      <h3>🎓 Mission</h3>
+      <p>To continuously upgrade teaching methodologies, foster a lifelong passion for learning, and equip students with essential skills for the future. We do this by collaborating with academic experts and adopting global best practices in education technology.</p>
+    </div>
+    <div class="mission-card">
+      <h3>🚀 Vision</h3>
+      <p>A world where every Indian student has access to world-class, immersive learning experiences — regardless of geography or school size. Where technology amplifies teachers' effectiveness, not replaces them.</p>
+    </div>
+    <div class="mission-card">
+      <h3>🌟 Promise</h3>
+      <p>Every solution we deliver is trusted, impactful, and efficient. We stand by our schools with complete support, continuous innovation, and measurable results. Your success is our success.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section fade-in">
+  <div class="section-head center">
+    <div class="section-label">WHAT WE BUILD</div>
+    <h2 class="section-title">Complete EdTech Ecosystem for Schools</h2>
+    <p class="section-sub">From classroom technology to student engagement, we provide comprehensive solutions that cover every aspect of modern school education.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">🎓</div>
+      <h3>Smart Classroom</h3>
+      <p>Interactive teaching technology for engaging digital classrooms with real-time content delivery and student engagement tools.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">📚</div>
+      <h3>E-Library & Language Lab</h3>
+      <p>Digital library with LSRW language training, home reading access, and AI-powered story writing for complete literacy development.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🔬</div>
+      <h3>3D Maths & Science Lab</h3>
+      <p>Immersive 3D simulations and practicals for Physics, Chemistry, Biology and Mathematics with stereoscopic visualization.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🥽</div>
+      <h3>VR Lab</h3>
+      <p>Virtual reality experiences for immersive learning in science, history, geography and beyond. Making concepts tangible.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🤖</div>
+      <h3>Robotics & AI Lab</h3>
+      <p>Hands-on coding, robotics, and AI skill development preparing students for the future economy.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🚀</div>
+      <h3>Space & Astronomy Lab</h3>
+      <p>Explore the cosmos with 3D planetarium content, NASA missions, and interactive astronomy learning experiences.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REACH SECTION -->
+<section class="reach-section fade-in">
+  <div class="section-head center">
+    <div class="section-label">OUR FOOTPRINT</div>
+    <h2 class="section-title">Growing Strong Across India</h2>
+    <p class="section-sub">From metropolitan cities to Tier-2 and Tier-3 towns, Edugenius is present where it matters — in schools transforming education.</p>
+  </div>
+  <div class="reach-grid">
+    <div class="reach-card">
+      <div class="reach-num">900+</div>
+      <div class="reach-label">Satisfied Schools</div>
+    </div>
+    <div class="reach-card">
+      <div class="reach-num">500K+</div>
+      <div class="reach-label">Happy Users</div>
+    </div>
+    <div class="reach-card">
+      <div class="reach-num">10K+</div>
+      <div class="reach-label">Trained Teachers</div>
+    </div>
+    <div class="reach-card">
+      <div class="reach-num">Pan India</div>
+      <div class="reach-label">Support Network</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section fade-in">
+  <h2>Ready to Transform Your School?</h2>
+  <p>Join 900+ schools already experiencing the Edugenius difference. Let's build the future of education together.</p>
+  <a href="#contact" class="cta-btn">Get in Touch Today →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Edugenius</div>
+      <p class="footer-desc">Transforming education across India through innovative technology solutions for schools.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#">Smart Classroom</a></li>
+        <li><a href="#">E-Library</a></li>
+        <li><a href="#">3D Science Lab</a></li>
+        <li><a href="#">VR Lab</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919326866901">+91-9326866901</a></li>
+        <li><a href="mailto:Business@edugenius.in">Business@edugenius.in</a></li>
+        <li><a href="#">Mumbai, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Edugenius Softwares LLP. All rights reserved. | Transforming India's Schools
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

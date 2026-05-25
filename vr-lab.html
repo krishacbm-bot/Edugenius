@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO META -->
+<title>Virtual Reality Lab for Schools | VR Science & History Learning | Edugenius India</title>
+<meta name="description" content="Edugenius VR Lab: Immersive Virtual Reality for Chemistry, Physics, Biology, Environmental Science & Historical Tours. Cloud-based, offline capable, syllabus-aligned, multilingual audio. Safe virtual labs for schools across India. Trusted by 900+ schools.">
+<meta name="keywords" content="VR lab for school India, virtual reality lab school, VR science lab India, immersive learning school VR, virtual reality chemistry lab, VR biology school India, VR history tours school, school VR headset India, virtual lab school CBSE, Edugenius VR lab, AR VR school India, VR classroom India">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Edugenius Softwares LLP">
+<meta property="og:title" content="Virtual Reality Lab for Schools | Edugenius India">
+<meta property="og:description" content="Immersive VR for Chemistry, Physics, Biology, Environmental Science & Historical Tours. Cloud + offline. Multilingual. Safe. 900+ schools trust Edugenius.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://edugenius.in/vr-lab/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Edugenius Virtual Reality Lab for Schools",
+  "description": "Immersive VR lab for school students covering Chemistry, Physics, Biology, Environmental Science and Historical Tours. Cloud-based and offline capable, syllabus-aligned with multilingual audio support. Includes VR headsets, bean bags, trolley storage and teacher management device.",
+  "brand": { "@type": "Brand", "name": "Edugenius" },
+  "offers": { "@type": "Offer", "availability": "https://schema.org/InStock", "priceCurrency": "INR" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "900" }
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --green: #1B5E20;
+    --green-mid: #2E7D32;
+    --green-light: #388E3C;
+    --green-pale: #E8F5E9;
+    --cyan: #006064;
+    --cyan-light: #00838F;
+    --accent: #FF6F00;
+    --accent-warm: #FFA726;
+    --gold: #FFD54F;
+    --bg: #F1F8F2;
+    --white: #FFFFFF;
+    --text: #0D1F10;
+    --muted: #4A6350;
+    --border: #C8DFC8;
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 999;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%; height: 66px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-mark { width: 36px; height: 36px; border-radius: 9px; background: var(--green); display: flex; align-items: center; justify-content: center;      font-weight: 800; color: #fff; font-size: 17px; }
+  .nav-name {      font-weight: 700; font-size: 19px; color: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-link { font-size: 14px; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 7px; transition: all .2s; }
+  .nav-link:hover { background: var(--bg); color: var(--green); }
+  .nav-btn { background: var(--green); color: #fff; padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s; }
+  .nav-btn:hover { background: var(--green-mid); }
+
+  /* BREADCRUMB */
+  .breadcrumb { padding: 13px 6%; background: var(--white); border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .breadcrumb a { color: var(--green); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #051F07 0%, #0D3B12 45%, #1B5E20 85%, #1A6B3A 100%);
+    padding: 76px 6% 0;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 52px; align-items: end;
+    overflow: hidden; min-height: 520px; position: relative;
+  }
+  /* Starfield / particle effect */
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 28%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 75%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 88% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 42% 88%, rgba(255,255,255,0.18) 0%, transparent 100%),
+      radial-gradient(2px 2px at 6% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 93% 12%, rgba(255,255,255,0.22) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px; padding: 5px 14px; font-size: 11.5px; font-weight: 600;
+    color: #A5D6A7; letter-spacing: .06em; margin-bottom: 22px;
+  }
+  .hero h1 {      font-weight: 800; font-size: clamp(28px, 3.6vw, 50px); color: #fff; line-height: 1.08; margin-bottom: 18px; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-desc { color: rgba(255,255,255,0.8); font-size: 16px; line-height: 1.75; max-width: 510px; margin-bottom: 30px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+  .chip { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.22); border-radius: 100px; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: #fff; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; padding-bottom: 56px; }
+  .cta-primary { background: var(--accent); color: #fff; padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all .2s; display: inline-block; }
+  .cta-primary:hover { background: var(--accent-warm); transform: translateY(-1px); }
+  .cta-ghost { border: 1.5px solid rgba(255,255,255,0.38); color: #fff; padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; transition: all .2s; display: inline-block; }
+  .cta-ghost:hover { background: rgba(255,255,255,0.08); }
+
+  /* VR Headset Visual */
+  .hero-visual { display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 1; }
+  .headset-scene { width: 100%; max-width: 360px; }
+  .vr-room {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 20px 20px 0 0; padding: 28px 22px 20px;
+  }
+  .vr-room-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .vr-room-label { font-size: 11px; font-weight: 600; color: #A5D6A7; letter-spacing: .05em; }
+  .vr-live-badge { background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 100px; letter-spacing: .05em; display: flex; align-items: center; gap: 4px; }
+  .vr-live-dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+  .vr-viewport {
+    background: linear-gradient(160deg, #0a2f0d, #0d4a12);
+    border-radius: 12px; padding: 20px; margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,0.1); position: relative; overflow: hidden;
+    min-height: 140px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .vr-viewport::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(0,200,100,0.12), transparent 60%),
+                radial-gradient(ellipse at 75% 65%, rgba(0,100,200,0.1), transparent 50%);
+  }
+  .vr-subject-title {      font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px; position: relative; }
+  .vr-subject-sub { font-size: 10px; color: rgba(255,255,255,0.55); position: relative; }
+  .vr-atoms {
+    display: flex; gap: 8px; align-items: center; justify-content: flex-end; position: relative;
+  }
+  .atom { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .vr-progress { display: flex; align-items: center; gap: 8px; }
+  .vr-progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 100px; overflow: hidden; }
+  .vr-progress-fill { height: 100%; background: var(--gold); border-radius: 100px; width: 68%; }
+  .vr-progress-txt { font-size: 10px; color: rgba(255,255,255,0.55); white-space: nowrap; }
+  .vr-subject-dots { display: flex; gap: 6px; }
+  .vr-dot { width: 8px; height: 8px; border-radius: 50%; cursor: default; }
+  .vr-headset-icon {
+    text-align: center; font-size: 52px; margin-bottom: 6px;
+    filter: drop-shadow(0 4px 16px rgba(0,200,100,0.3));
+  }
+  .vr-student-count { text-align: center; font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  /* SUBJECTS STRIP */
+  .subjects-strip { background: var(--green); display: grid; grid-template-columns: repeat(5,1fr); }
+  .subj-tile { padding: 24px 16px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12); transition: background .2s; cursor: default; }
+  .subj-tile:last-child { border-right: none; }
+  .subj-tile:hover { background: rgba(255,255,255,0.07); }
+  .subj-tile .ico { font-size: 28px; margin-bottom: 9px; }
+  .subj-tile h3 {      font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .subj-tile p { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--white); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(4,1fr); }
+  .trust-item { text-align: center; padding: 24px 16px; border-right: 1px solid var(--border); }
+  .trust-item:last-child { border-right: none; }
+  .trust-num {      font-size: 30px; font-weight: 800; color: var(--green); }
+  .trust-lbl { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  /* SECTION */
+  section { padding: 72px 6%; }
+  .tag { display: inline-block; background: #DCEDC8; color: var(--green); font-size: 11.5px; font-weight: 700; letter-spacing: .07em; padding: 5px 12px; border-radius: 100px; margin-bottom: 14px; }
+  .section-title {      font-size: clamp(24px, 2.8vw, 38px); font-weight: 700; line-height: 1.2; margin-bottom: 12px; color: var(--text); }
+  .section-sub { color: var(--muted); font-size: 15.5px; line-height: 1.75; max-width: 600px; }
+  .section-head { margin-bottom: 48px; }
+  .section-head.center { text-align: center; }
+  .section-head.center .section-sub { margin: 0 auto; }
+
+  /* BENEFITS */
+  .benefits-section { background: var(--white); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .benefit-card {
+    border: 1.5px solid var(--border); border-radius: var(--radius); padding: 28px 24px;
+    background: var(--white); transition: all .25s; position: relative; overflow: hidden;
+  }
+  .benefit-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--bar, var(--green)); opacity: 0; transition: opacity .25s; }
+  .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(27,94,32,.12); border-color: var(--green); }
+  .benefit-card:hover::after { opacity: 1; }
+  .benefit-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--icon-bg, #DCEDC8); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 18px; }
+  .benefit-card h3 {      font-size: 17px; font-weight: 700; margin-bottom: 9px; }
+  .benefit-card p { color: var(--muted); font-size: 14px; line-height: 1.72; }
+
+  /* SUBJECTS DEEP DIVE */
+  .subjects-section { background: var(--bg); }
+  .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .subj-card { border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--border); background: var(--white); transition: all .25s; }
+  .subj-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(27,94,32,.1); border-color: var(--green); }
+  .subj-card-header { padding: 22px 24px 16px; background: var(--card-bg, var(--green)); }
+  .subj-card-ico { font-size: 36px; margin-bottom: 10px; }
+  .subj-card-header h3 {      font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+  .subj-card-header p { color: rgba(255,255,255,0.72); font-size: 13px; line-height: 1.5; }
+  .subj-card-body { padding: 20px 24px 24px; }
+  .subj-topic-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .subj-topic-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--text); line-height: 1.55; }
+  .subj-topic-list li::before { content: '▸'; color: var(--green); font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+
+  /* SETUP & HARDWARE */
+  .setup-section { background: var(--white); }
+  .setup-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .hw-list { display: flex; flex-direction: column; gap: 16px; }
+  .hw-item { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 20px 22px; display: flex; align-items: flex-start; gap: 16px; transition: all .2s; }
+  .hw-item:hover { border-color: var(--green); }
+  .hw-icon { width: 46px; height: 46px; border-radius: 11px; background: #DCEDC8; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .hw-item h4 {      font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .hw-item p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+  .setup-callout { background: linear-gradient(140deg, var(--green), #1A6B3A); border-radius: var(--radius); padding: 36px 30px; }
+  .setup-callout h3 {      font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .setup-callout p { color: rgba(255,255,255,.78); font-size: 14.5px; line-height: 1.75; margin-bottom: 22px; }
+  .setup-stats { display: flex; flex-direction: column; gap: 14px; }
+  .setup-stat { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .setup-stat:last-child { border-bottom: none; }
+  .setup-stat-ico { font-size: 28px; flex-shrink: 0; }
+  .setup-stat h4 {      font-size: 15px; font-weight: 700; color: var(--gold); margin-bottom: 3px; }
+  .setup-stat p { color: rgba(255,255,255,.75); font-size: 13px; line-height: 1.5; }
+
+  /* TECH FEATURES */
+  .tech-section { background: var(--bg); }
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .tech-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 26px 22px; transition: all .2s; }
+  .tech-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .tech-card .ico { font-size: 30px; margin-bottom: 13px; }
+  .tech-card h4 {      font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
+  .tech-card p { color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+
+  /* VS TRADITIONAL */
+  .vs-section { background: var(--white); }
+  .vs-layout { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; }
+  .vs-col { border-radius: var(--radius); overflow: hidden; }
+  .vs-col-traditional { background: var(--bg); border: 1.5px solid var(--border); }
+  .vs-col-vr { background: var(--green); }
+  .vs-col-header { padding: 22px 26px; }
+  .vs-col-traditional .vs-col-header { border-bottom: 1.5px solid var(--border); }
+  .vs-col-vr .vs-col-header { border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .vs-label { font-size: 11px; font-weight: 700; letter-spacing: .07em; margin-bottom: 8px; }
+  .vs-col-traditional .vs-label { color: var(--muted); }
+  .vs-col-vr .vs-label { color: rgba(255,255,255,0.6); }
+  .vs-col-title {      font-size: 20px; font-weight: 700; }
+  .vs-col-traditional .vs-col-title { color: var(--text); }
+  .vs-col-vr .vs-col-title { color: #fff; }
+  .vs-rows { padding: 8px 0; }
+  .vs-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 26px; border-bottom: 1px solid transparent; font-size: 14px; line-height: 1.55; }
+  .vs-col-traditional .vs-row { border-bottom-color: var(--border); color: var(--muted); }
+  .vs-col-vr .vs-row { border-bottom-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.88); }
+  .vs-row:last-child { border-bottom: none; }
+  .vs-icon { flex-shrink: 0; margin-top: 1px; font-size: 15px; }
+  .vs-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 18px; gap: 16px; }
+  .vs-bubble { width: 42px; height: 42px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; font-weight: 700; box-shadow: 0 4px 14px rgba(27,94,32,.25); }
+
+  /* LANGUAGES */
+  .lang-section { background: linear-gradient(135deg, #051F07 0%, #1B5E20 100%); padding: 72px 6%; }
+  .lang-section .tag { background: rgba(255,255,255,0.14); color: #A5D6A7; }
+  .lang-section .section-title { color: #fff; }
+  .lang-section .section-sub { color: rgba(255,255,255,0.72); }
+  .lang-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .lang-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 10px 20px; font-size: 14px; font-weight: 500; color: #fff; display: flex; align-items: center; gap: 8px; transition: all .2s; cursor: default; }
+  .lang-pill:hover { background: rgba(255,255,255,0.18); }
+  .lang-flag { font-size: 18px; }
+  .lang-callout { margin-top: 40px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 28px 32px; display: flex; align-items: center; gap: 24px; }
+  .lang-callout-icon { font-size: 40px; flex-shrink: 0; }
+  .lang-callout h3 {      font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .lang-callout p { color: rgba(255,255,255,0.75); font-size: 14.5px; line-height: 1.7; }
+
+  /* FAQ + SEO */
+  .faq-section { background: var(--bg); }
+  .faq-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--text); list-style: none; gap: 16px; }
+  .faq-q::-webkit-details-marker { display: none; }
+  details[open] .faq-q { color: var(--green); }
+  .faq-chevron { font-size: 18px; flex-shrink: 0; transition: transform .25s; color: var(--muted); }
+  details[open] .faq-chevron { transform: rotate(45deg); color: var(--green); }
+  .faq-a { padding: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+  .seo-box { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 32px; }
+  .seo-box h3 {      font-size: 19px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .seo-box p { color: var(--muted); font-size: 14.5px; line-height: 1.8; margin-bottom: 14px; }
+  .seo-box p:last-child { margin-bottom: 0; }
+
+  /* CONTACT */
+  .contact-section { background: var(--white); padding: 72px 6%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-left h2 {      font-size: 34px; font-weight: 700; margin-bottom: 14px; line-height: 1.2; }
+  .contact-left p { color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 28px; }
+  .c-details { display: flex; flex-direction: column; gap: 13px; }
+  .c-row { display: flex; align-items: center; gap: 13px; }
+  .c-icon { width: 42px; height: 42px; border-radius: 11px; background: #DCEDC8; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .c-row span { font-size: 14.5px; color: var(--text); }
+  .contact-form { background: var(--bg); border-radius: var(--radius); padding: 36px; border: 1.5px solid var(--border); }
+  .contact-form h3 {      font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .f-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .f-group label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .f-group input, .f-group select, .f-group textarea { border: 1.5px solid var(--border); border-radius: 8px; padding: 11px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); outline: none; transition: border .2s; width: 100%; }
+  .f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: var(--green); }
+  .f-group textarea { resize: vertical; min-height: 76px; }
+  .f-submit { width: 100%; background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s; }
+  .f-submit:hover { background: var(--green-mid); }
+
+  /* FOOTER */
+  footer { background: var(--text); padding: 38px 6% 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+  .footer-brand {      font-weight: 800; font-size: 20px; color: #fff; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .footer-links a { color: rgba(255,255,255,.55); font-size: 13.5px; text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: #fff; }
+  .footer-copy { font-size: 12.5px; color: rgba(255,255,255,.35); }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding-bottom: 48px; }
+    .hero-visual { display: none; }
+    .subjects-strip { grid-template-columns: repeat(3,1fr); }
+    .trust-bar { grid-template-columns: repeat(2,1fr); }
+    .setup-layout { grid-template-columns: 1fr; }
+    .vs-layout { grid-template-columns: 1fr; }
+    .vs-mid { display: none; }
+    .faq-layout { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    section, .lang-section, .contact-section { padding: 52px 4%; }
+    .hero { padding: 52px 4% 40px; }
+    nav { padding: 0 4%; }
+    .subjects-strip { grid-template-columns: repeat(2,1fr); }
+    .f-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="/">
+    <div class="nav-mark">EG</div>
+    <span class="nav-name">Edugenius</span>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="/#products">All Products</a>
+    <a class="nav-link" href="/smart-classroom/">Smart Classroom</a>
+    <a class="nav-btn" href="#contact">Get a Demo</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<!-- <nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a> › <a href="/#products">Products</a> › Virtual Reality Lab
+</nav> -->
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">🥽 VIRTUAL REALITY LAB · EDUGENIUS</div>
+    <h1>Step Inside<br>the Science.<br><em>Experience</em> Everything.</h1>
+    <p class="hero-desc">Take students beyond textbooks and into fully immersive virtual worlds — walk through a human cell, witness a chemical reaction up close, visit ancient civilisations, and explore ecosystems without leaving the classroom.</p>
+    <div class="hero-chips">
+      <span class="chip">🧪 Chemistry, Physics, Biology</span>
+      <span class="chip">🌿 Environmental Science</span>
+      <span class="chip">🏛️ Historical Tours</span>
+      <span class="chip">☁️ Cloud + Offline</span>
+      <span class="chip">🌐 Multilingual Audio</span>
+      <span class="chip">👩‍🏫 Teacher Device Control</span>
+    </div>
+    <div class="hero-ctas">
+      <a class="cta-primary" href="#contact">Request a Free Demo →</a>
+      <a class="cta-ghost" href="#subjects">Explore VR Subjects</a>
+    </div>
+  </div>
+
+  <!-- VR Headset Visual -->
+  <div class="hero-visual">
+    <div class="headset-scene">
+      <div class="vr-room">
+        <div class="vr-room-header">
+          <span class="vr-room-label">VR SESSION ACTIVE</span>
+          <span class="vr-live-badge"><span class="vr-live-dot"></span>LIVE</span>
+        </div>
+        <div class="vr-viewport">
+          <div>
+            <div class="vr-subject-title">⚗️ Chemistry — Covalent Bonding</div>
+            <div class="vr-subject-sub">Class 9 · CBSE Chapter 4 · Multilingual Audio: ON</div>
+          </div>
+          <div class="vr-atoms">
+            <div class="atom" style="background:rgba(255,100,0,0.3)">H</div>
+            <div style="color:rgba(255,255,255,0.6);font-size:18px;font-weight:700">—</div>
+            <div class="atom" style="background:rgba(0,150,255,0.3)">O</div>
+            <div style="color:rgba(255,255,255,0.6);font-size:18px;font-weight:700">—</div>
+            <div class="atom" style="background:rgba(255,100,0,0.3)">H</div>
+          </div>
+          <div>
+            <div class="vr-progress">
+              <div class="vr-progress-bar"><div class="vr-progress-fill"></div></div>
+              <span class="vr-progress-txt">68% complete</span>
+            </div>
+          </div>
+        </div>
+        <div class="vr-subject-dots">
+          <div class="vr-dot" style="background:#F44336"></div>
+          <div class="vr-dot" style="background:#2196F3"></div>
+          <div class="vr-dot" style="background:#FFD54F;width:20px;border-radius:4px"></div>
+          <div class="vr-dot" style="background:rgba(255,255,255,0.2)"></div>
+          <div class="vr-dot" style="background:rgba(255,255,255,0.2)"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;padding:20px 0 0">
+        <div class="vr-headset-icon">🥽</div>
+      </div>
+      <div class="vr-student-count">30 students — simultaneous immersive session</div>
+    </div>
+  </div>
+</header>
+
+<!-- SUBJECTS STRIP -->
+<div class="subjects-strip">
+  <div class="subj-tile"><div class="ico">⚗️</div><h3>Chemistry</h3><p>Atomic structure, bonds, reactions</p></div>
+  <div class="subj-tile"><div class="ico">⚡</div><h3>Physics</h3><p>Forces, circuits, light, waves</p></div>
+  <div class="subj-tile"><div class="ico">🧬</div><h3>Biology</h3><p>Cells, organs, ecosystems</p></div>
+  <div class="subj-tile"><div class="ico">🌿</div><h3>Env. Science</h3><p>Climate, habitats, conservation</p></div>
+  <div class="subj-tile"><div class="ico">🏛️</div><h3>Historical Tours</h3><p>Ancient civilisations, monuments</p></div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-num">900+</div><div class="trust-lbl">Schools Across India</div></div>
+  <div class="trust-item"><div class="trust-num">5</div><div class="trust-lbl">Subjects Covered</div></div>
+  <div class="trust-item"><div class="trust-num">Cloud</div><div class="trust-lbl">+ Fully Offline Capable</div></div>
+  <div class="trust-item"><div class="trust-num">Multi</div><div class="trust-lbl">Language Audio Support</div></div>
+</div>
+
+<!-- 4 CORE BENEFITS -->
+<section class="benefits-section fade-in" id="benefits">
+  <div class="section-head">
+    <span class="tag">WHY VR IN THE CLASSROOM</span>
+    <h2 class="section-title">Four Things VR Does That Nothing Else Can</h2>
+    <p class="section-sub">Virtual Reality is not just another screen. It is a fundamentally different way of experiencing knowledge — one that changes what students remember, understand and feel.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card" style="--bar:#1B5E20;--icon-bg:#DCEDC8;">
+      <div class="benefit-icon">🌍</div>
+      <h3>Real-Life Simulation</h3>
+      <p>Students don't just read about the carbon cycle — they float through it. They don't study photosynthesis from a diagram — they enter the chloroplast. VR places students inside concepts, creating understanding that textbooks physically cannot.</p>
+    </div>
+    <div class="benefit-card" style="--bar:#1565C0;--icon-bg:#E3EEFF;">
+      <div class="benefit-icon">🧠</div>
+      <h3>Imagination Unleashed</h3>
+      <p>See it, understand it, imagine it, remember it. VR activates multiple senses and memory pathways simultaneously — learning becomes truly unforgettable. Studies show VR learners retain information up to 4× longer than passive readers.</p>
+    </div>
+    <div class="benefit-card" style="--bar:#E65100;--icon-bg:#FBE9E7;">
+      <div class="benefit-icon">🎮</div>
+      <h3>Fun, Game-Like Learning</h3>
+      <p>Exploration, discovery, and wonder are built into every VR session. Students are not watching — they are doing. This transforms even the most disengaged learner into an active, curious participant.</p>
+    </div>
+    <div class="benefit-card" style="--bar:#6A1B9A;--icon-bg:#F3E5F5;">
+      <div class="benefit-icon">🔬</div>
+      <h3>Safe Virtual Practical Labs</h3>
+      <p>Every experiment that is too dangerous, too expensive, or physically impossible in a school lab becomes routine in VR. Acids, electricity, dissections, deep-sea exploration — all safe, all affordable, all repeatable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS DEEP DIVE -->
+<section class="subjects-section fade-in" id="subjects">
+  <div class="section-head center">
+    <span class="tag">SUBJECTS COVERED</span>
+    <h2 class="section-title">Five Worlds Students Can Step Into</h2>
+    <p class="section-sub">Every subject has a rich library of VR experiences mapped to the school syllabus — ready to use from the first day the lab is set up.</p>
+  </div>
+  <div class="subjects-grid">
+
+    <div class="subj-card" style="--card-bg:#B71C1C;">
+      <div class="subj-card-header">
+        <div class="subj-card-ico">⚗️</div>
+        <h3>Chemistry</h3>
+        <p>See molecules, reactions and elements from the inside</p>
+      </div>
+      <div class="subj-card-body">
+        <ul class="subj-topic-list">
+          <li>Walk through atomic and molecular structures in 3D</li>
+          <li>Watch chemical reactions unfold at the molecular level</li>
+          <li>Explore the Periodic Table as an interactive virtual environment</li>
+          <li>Conduct acid-base reactions and observe ionic bonding safely</li>
+          <li>Experience industrial chemical processes like the Haber process</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subj-card" style="--card-bg:#1565C0;">
+      <div class="subj-card-header">
+        <div class="subj-card-ico">⚡</div>
+        <h3>Physics</h3>
+        <p>Observe forces, fields and phenomena first-hand</p>
+      </div>
+      <div class="subj-card-body">
+        <ul class="subj-topic-list">
+          <li>Fly alongside light rays to understand reflection and refraction</li>
+          <li>Stand inside a magnetic field and see its invisible force lines</li>
+          <li>Experience Newton's laws through first-person simulations</li>
+          <li>Interact with electrical circuits and observe current flow</li>
+          <li>Witness nuclear fission and fusion in a safe virtual environment</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subj-card" style="--card-bg:#1B5E20;">
+      <div class="subj-card-header">
+        <div class="subj-card-ico">🧬</div>
+        <h3>Biology</h3>
+        <p>Journey inside the human body and natural world</p>
+      </div>
+      <div class="subj-card-body">
+        <ul class="subj-topic-list">
+          <li>Shrink to cell size and explore mitosis and meiosis from within</li>
+          <li>Travel through the human circulatory, digestive and nervous systems</li>
+          <li>Witness photosynthesis occurring inside a leaf's chloroplasts</li>
+          <li>Conduct virtual dissections of frogs and other specimens safely</li>
+          <li>Explore human anatomy in interactive first-person 360° detail</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subj-card" style="--card-bg:#2E7D32;">
+      <div class="subj-card-header">
+        <div class="subj-card-ico">🌿</div>
+        <h3>Environmental Science</h3>
+        <p>Experience ecosystems, climate and conservation live</p>
+      </div>
+      <div class="subj-card-body">
+        <ul class="subj-topic-list">
+          <li>Explore coral reefs, rainforests and polar ecosystems in full immersion</li>
+          <li>Witness the impact of pollution, deforestation and climate change</li>
+          <li>Observe food chains and predator-prey dynamics in natural habitats</li>
+          <li>Experience the water, carbon and nitrogen cycles as living systems</li>
+          <li>Visit endangered habitats that students could never see in person</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subj-card" style="--card-bg:#37474F;">
+      <div class="subj-card-header">
+        <div class="subj-card-ico">🏛️</div>
+        <h3>Historical Tours</h3>
+        <p>Walk through civilisations, monuments and moments in time</p>
+      </div>
+      <div class="subj-card-body">
+        <ul class="subj-topic-list">
+          <li>Visit the Egyptian pyramids, the Colosseum and the Taj Mahal in VR</li>
+          <li>Walk through ancient civilisations — Indus Valley, Greece, Rome</li>
+          <li>Experience key historical periods and events as a first-person observer</li>
+          <li>Explore UNESCO World Heritage Sites inaccessible by school trips</li>
+          <li>Immersive storytelling that makes history impossible to forget</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SETUP & HARDWARE -->
+<section class="setup-section fade-in" id="setup">
+  <div class="section-head">
+    <span class="tag">LAB SETUP INCLUDED</span>
+    <h2 class="section-title">Everything Your School Needs — Delivered &amp; Ready</h2>
+    <p class="section-sub">Edugenius sets up the complete VR Lab — hardware, content, furniture and teacher training. Your school books the session. We handle everything else.</p>
+  </div>
+  <div class="setup-layout">
+    <div class="hw-list">
+      <div class="hw-item">
+        <div class="hw-icon">🥽</div>
+        <div>
+          <h4>VR Headsets (Full Class Set)</h4>
+          <p>Standalone VR headsets for every student — no cables, no external computers needed. Students wear them and are instantly immersed. Durable enough for daily classroom use.</p>
+        </div>
+      </div>
+      <div class="hw-item">
+        <div class="hw-icon">📱</div>
+        <div>
+          <h4>Teacher Management Device</h4>
+          <p>The teacher controls every headset from a single tablet or device — starting sessions, switching content, pausing experiences, and monitoring student progress across the class simultaneously.</p>
+        </div>
+      </div>
+      <div class="hw-item">
+        <div class="hw-icon">🛋️</div>
+        <div>
+          <h4>Bean Bags for Comfortable Seating</h4>
+          <p>VR sessions involve full head movement — bean bags provide safe, comfortable, flexible seating that accommodates the physical experience of VR without risk of students falling from chairs.</p>
+        </div>
+      </div>
+      <div class="hw-item">
+        <div class="hw-icon">🧳</div>
+        <div>
+          <h4>Trolley Storage Case</h4>
+          <p>All headsets are stored and charged in a secure, lockable trolley case. Between sessions, headsets are safely stowed, charged, and ready — the trolley can be moved between classrooms or a dedicated lab.</p>
+        </div>
+      </div>
+      <div class="hw-item">
+        <div class="hw-icon">⚡</div>
+        <div>
+          <h4>Required Electrical Setup</h4>
+          <p>All electrical fittings, power points and wiring for the charging trolley and teacher device are installed by Edugenius engineers — fully safe and compliant with school electrical standards.</p>
+        </div>
+      </div>
+    </div>
+    <div class="setup-callout">
+      <h3>The Edugenius Difference: No IT Headache</h3>
+      <p>Most schools worry that VR technology will require a dedicated IT person, constant updates, and complex setup. Edugenius eliminates all of that. Our standalone headsets connect to content automatically. The teacher device is plug-and-play. Our team trains staff so that any teacher — not just tech-savvy ones — can run a VR session confidently from Day 1.</p>
+      <div class="setup-stats">
+        <div class="setup-stat">
+          <span class="setup-stat-ico">☁️</span>
+          <div>
+            <h4>Cloud-Based + Offline</h4>
+            <p>New content downloads automatically when connected to internet — but every session runs fully offline. No internet dependency during class.</p>
+          </div>
+        </div>
+        <div class="setup-stat">
+          <span class="setup-stat-ico">📚</span>
+          <div>
+            <h4>Syllabus Aligned from Day 1</h4>
+            <p>VR content is mapped chapter-by-chapter. Teachers open the app, select their subject and chapter, and the right VR experience loads — no searching, no prep.</p>
+          </div>
+        </div>
+        <div class="setup-stat">
+          <span class="setup-stat-ico">👩‍🏫</span>
+          <div>
+            <h4>Teacher Controls Everything</h4>
+            <p>Start, pause, switch and monitor all headsets from one device. The teacher is always in control — VR sessions are structured, not open-ended browsing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH FEATURES -->
+<section class="tech-section fade-in" id="tech">
+  <div class="section-head center">
+    <span class="tag">TECHNOLOGY FEATURES</span>
+    <h2 class="section-title">Built for Indian Schools. Ready for Any Condition.</h2>
+    <p class="section-sub">The Edugenius VR Lab is engineered for the realities of Indian school infrastructure — spotty internet, diverse languages, large class sizes and teachers who are not tech specialists.</p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="ico">☁️</div>
+      <h4>Cloud-Based Content Library</h4>
+      <p>New VR experiences are pushed to headsets automatically over the cloud — so the library keeps growing without any action from the school. Yearly content additions are automatic.</p>
+    </div>
+    <div class="tech-card">
+      <div class="ico">📴</div>
+      <h4>Fully Offline Capable</h4>
+      <p>Content is downloaded and cached on each headset. Sessions run completely without internet — no buffering, no dependency on school WiFi speed or reliability during class.</p>
+    </div>
+    <div class="tech-card">
+      <div class="ico">🌐</div>
+      <h4>Multilingual Audio</h4>
+      <p>VR narration is available in multiple Indian languages — Hindi, English, Marathi, Tamil, Telugu, Gujarati and more. Students hear concepts in their mother tongue for deeper understanding.</p>
+    </div>
+    <div class="tech-card">
+      <div class="ico">📋</div>
+      <h4>Syllabus Aligned</h4>
+      <p>Every VR experience maps to a specific chapter and concept in CBSE, ICSE and State Board syllabi. Teachers can find the right experience in seconds — no lesson planning overhead.</p>
+    </div>
+    <div class="tech-card">
+      <div class="ico">👩‍🏫</div>
+      <h4>Teacher Management Device</h4>
+      <p>One tablet controls the entire class. Teachers start experiences, switch topics, pause sessions, and see which students are watching what — all from the front of the room.</p>
+    </div>
+    <div class="tech-card">
+      <div class="ico">🔒</div>
+      <h4>Safe for All Ages</h4>
+      <p>All content is school-appropriate and age-regulated. Headsets can be locked to specific content by the teacher — students experience exactly what the curriculum requires, nothing else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VR vs TRADITIONAL -->
+<section class="vs-section fade-in" id="comparison">
+  <div class="section-head center">
+    <span class="tag">VR VS TRADITIONAL LEARNING</span>
+    <h2 class="section-title">What Changes When Students Step Inside the Lesson</h2>
+    <p class="section-sub">The difference between reading about science and experiencing it is the difference between memorising and understanding.</p>
+  </div>
+  <div class="vs-layout">
+    <div class="vs-col vs-col-traditional">
+      <div class="vs-col-header">
+        <div class="vs-label">TRADITIONAL CLASSROOM</div>
+        <div class="vs-col-title">📖 Textbook &amp; Lecture</div>
+      </div>
+      <div class="vs-rows">
+        <div class="vs-row"><span class="vs-icon">📄</span><span>Students read flat 2D diagrams of 3D structures</span></div>
+        <div class="vs-row"><span class="vs-icon">😴</span><span>Passive listening leads to low retention after 48 hours</span></div>
+        <div class="vs-row"><span class="vs-icon">🚫</span><span>Dangerous experiments avoided — never performed</span></div>
+        <div class="vs-row"><span class="vs-icon">✈️</span><span>Historical sites and ecosystems only seen in photos</span></div>
+        <div class="vs-row"><span class="vs-icon">💸</span><span>Physical lab equipment expensive to buy and maintain</span></div>
+        <div class="vs-row"><span class="vs-icon">🔄</span><span>Same content delivered the same way every year</span></div>
+        <div class="vs-row"><span class="vs-icon">👤</span><span>Front-row students benefit most; back rows often miss out</span></div>
+      </div>
+    </div>
+    <div class="vs-mid">
+      <div class="vs-bubble">VS</div>
+    </div>
+    <div class="vs-col vs-col-vr">
+      <div class="vs-col-header">
+        <div class="vs-label">EDUGENIUS VR LAB</div>
+        <div class="vs-col-title">🥽 Immersive VR Experience</div>
+      </div>
+      <div class="vs-rows">
+        <div class="vs-row"><span class="vs-icon">✅</span><span>Students walk inside molecules, cells and ecosystems</span></div>
+        <div class="vs-row"><span class="vs-icon">✅</span><span>Active immersion produces 4× longer memory retention</span></div>
+        <div class="vs-row"><span class="vs-icon">✅</span><span>Every experiment done safely — unlimited repeats at zero cost</span></div>
+        <div class="vs-row"><span class="vs-icon">✅</span><span>Historical and environmental sites visited in full VR</span></div>
+        <div class="vs-row"><span class="vs-icon">✅</span><span>One VR setup serves every subject, every year</span></div>
+        <div class="vs-row"><span class="vs-icon">✅</span><span>Yearly new content added automatically via cloud</span></div>
+        <div class="vs-row"><span class="vs-icon">✅</span><span>Every student gets the same front-row immersive experience</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MULTILINGUAL -->
+<section class="lang-section fade-in" id="languages">
+  <div class="section-head center">
+    <span class="tag">MULTILINGUAL AUDIO</span>
+    <h2 class="section-title">Science in Every Child's Mother Tongue</h2>
+    <p class="section-sub">Concepts land deeper when heard in the language a student thinks in. The Edugenius VR Lab narrates every experience in multiple Indian languages — so no student is left behind by a language barrier.</p>
+  </div>
+  <div class="lang-grid">
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Hindi</div>
+    <div class="lang-pill"><span class="lang-flag">🇬🇧</span> English</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Marathi</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Tamil</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Telugu</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Gujarati</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Kannada</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Bengali</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Malayalam</div>
+    <div class="lang-pill"><span class="lang-flag">🇮🇳</span> Punjabi</div>
+  </div>
+  <div class="lang-callout">
+    <div class="lang-callout-icon">🔊</div>
+    <div>
+      <h3>Switch Languages in One Tap</h3>
+      <p>Teachers can change the audio language for the entire class in one tap on the management device — or students can individually select their preferred language from within the headset. The same VR experience, narrated in any supported language, without changing the content or the lesson plan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + SEO -->
+<section class="faq-section fade-in" id="faq">
+  <div class="section-head">
+    <span class="tag">FREQUENTLY ASKED QUESTIONS</span>
+    <h2 class="section-title">What Schools Ask About the VR Lab</h2>
+  </div>
+  <div class="faq-layout">
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary class="faq-q">Is VR safe for school students? Are there age limits? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">Yes, VR is safe for school students when used in structured, teacher-supervised sessions of appropriate duration. The Edugenius VR Lab is designed for classroom use with session-length guidance built in. Headsets are locked to curriculum content — students cannot browse freely. The content is age-appropriate and school-regulated. For younger students, shorter sessions are recommended, and teachers can pace the experience from the management device at all times.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Does the school need fast internet for the VR Lab to work? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">No. The Edugenius VR Lab is fully offline capable. All content is downloaded and cached on the headsets ahead of the session. Once downloaded, sessions run completely without internet — no buffering, no lag, no dependency on school WiFi speed during class. Internet is only needed periodically to download new content updates, which can be done at any time outside of sessions.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">How does the teacher manage 30 students in VR headsets at once? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">The teacher uses a single dedicated management device — a tablet — to control all headsets in the room simultaneously. From this one device, the teacher can start a VR experience for all students at once, pause all headsets, switch the topic or chapter being shown, monitor which students are actively watching, and end the session. Students cannot leave the assigned content. The teacher is fully in control throughout — VR does not mean unsupervised.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">How many students can use the VR Lab at the same time? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">A standard Edugenius VR Lab setup accommodates one full class simultaneously — typically 30 to 40 students. Each student wears their own headset and experiences the same content independently but synchronised. The school schedules different classes in rotation across the day. With the trolley storage case, headsets are charged and ready between sessions, maximising daily utilisation across grade levels.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Is the VR content aligned to our school's board and textbooks? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">Yes. VR experiences are mapped to CBSE, ICSE and State Board syllabi — organised by subject, class and chapter. Teachers open the management app, select their board, class, subject and chapter, and the correct VR experience is ready to launch. No additional content mapping or preparation is required. Yearly updates add new VR experiences aligned to any syllabus revisions.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Do we need to dedicate a separate room for the VR Lab? <span class="faq-chevron">+</span></summary>
+        <p class="faq-a">Not necessarily. The VR Lab is designed to be flexible. The headset trolley can be wheeled into any classroom for a session and returned to storage. Schools with a dedicated room can set it up permanently with bean bags and fixed storage — giving it the feel of a proper innovation lab. Schools without a spare room can use any large classroom and store the trolley in a secure corner. Either model works equally well.</p>
+      </details>
+
+    </div>
+
+    <div class="seo-box">
+      <h3>Virtual Reality Labs for Schools in India — Why This Matters Now</h3>
+      <p>India's National Education Policy 2020 calls for experiential, immersive and technology-enabled learning — moving away from rote memorisation toward genuine understanding. Virtual Reality is the most powerful tool available today for making that shift happen inside a regular school budget.</p>
+      <p>The challenge for most Indian schools has been access: VR technology was perceived as expensive, complex and requiring dedicated IT support. The Edugenius VR Lab is built specifically to solve these barriers — standalone headsets that need no external computers, offline capability that eliminates internet dependency, multilingual audio that removes language barriers, and a teacher management device that any educator can master in one training session.</p>
+      <p>Schools across Mumbai, Delhi, Pune, Hyderabad, Chennai, Ahmedabad, Bengaluru, Lucknow and across Tier-2 cities have implemented the Edugenius VR Lab. Principals consistently report two outcomes: students who were disengaged in science class now actively ask when the next VR session is; and teachers who were sceptical of technology find the management device genuinely easy to use in class.</p>
+      <p>Whether your school follows CBSE, ICSE, State Board, IB or Cambridge — the Edugenius VR Lab has syllabus-aligned VR content ready from day one. Chemistry, Physics, Biology, Environmental Science and Historical Tours give students five immersive worlds to step into, making the invisible visible, the dangerous safe, and the distant immediate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section fade-in" id="contact">
+  <div class="contact-left">
+    <span class="tag">BOOK A FREE DEMO</span>
+    <h2>Let Your Students Step Inside the Science</h2>
+    <p>Our team will bring VR headsets to your school and run a live session with your students — so you can see the reaction on their faces yourself. Completely free, no commitment required.</p>
+    <div class="c-details">
+      <div class="c-row"><div class="c-icon">📞</div><span>+91-9326866901 / +91-7045171262</span></div>
+      <div class="c-row"><div class="c-icon">✉️</div><span>Business@edugenius.in</span></div>
+      <div class="c-row"><div class="c-icon">📍</div><span>62A Maker Tower F, Cuffe Parade, Mumbai – 400005</span></div>
+      <div class="c-row"><div class="c-icon">🌐</div><span>www.edugenius.in</span></div>
+    </div>
+  </div>
+  
+  <form class="contact-form" action="save-demo.php" method="POST">
+
+  <!-- Hidden Product -->
+  <input type="hidden"
+         name="product_interest"
+         value="VR Lab">
+
+  <h3>Request a Demo — VR Lab</h3>
+
+  <!-- Row 1 -->
+  <div class="f-row">
+
+    <div class="f-group">
+      <label>School Name</label>
+
+      <input type="text"
+             name="school_name"
+             placeholder="Your school name"
+             required>
+    </div>
+
+    <div class="f-group">
+      <label>Your Name</label>
+
+      <input type="text"
+             name="person_name"
+             placeholder="Principal / Director"
+             required>
+    </div>
+
+  </div>
+
+  <!-- Row 2 -->
+  <div class="f-row">
+
+    <div class="f-group">
+      <label>Phone</label>
+
+      <input type="tel"
+             name="phone"
+             placeholder="+91 XXXXX XXXXX"
+             required>
+    </div>
+
+    <div class="f-group">
+      <label>City / State</label>
+
+      <input type="text"
+             name="city"
+             placeholder="Mumbai, Maharashtra">
+    </div>
+
+  </div>
+
+  <!-- Board -->
+  <div class="f-group">
+
+    <label>Board / Curriculum</label>
+
+    <select name="board">
+
+      <option value="CBSE">CBSE</option>
+
+      <option value="ICSE">ICSE</option>
+
+      <option value="State Board">State Board</option>
+
+      <option value="IB">IB</option>
+
+      <option value="Cambridge">Cambridge</option>
+
+      <option value="Multiple / Not Sure">
+        Multiple / Not Sure
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- Interested In -->
+  <div class="f-group">
+
+    <label>Interested In</label>
+
+    <select name="solution_interest">
+
+      <option value="VR Lab Only">
+        VR Lab Only
+      </option>
+
+      <option value="VR Lab + Smart Classroom">
+        VR Lab + Smart Classroom
+      </option>
+
+      <option value="VR Lab + 3D Science Lab">
+        VR Lab + 3D Science Lab
+      </option>
+
+      <option value="VR Lab + Innovation Lab">
+        VR Lab + Innovation Lab
+      </option>
+
+      <option value="Full School EdTech Suite">
+        Full School EdTech Suite
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- Room Availability -->
+  <div class="f-group">
+
+    <label>Do You Have a Dedicated Room Available?</label>
+
+    <select name="room_availability">
+
+      <option value="Yes — dedicated lab room available">
+        Yes — dedicated lab room available
+      </option>
+
+      <option value="No — will use existing classrooms">
+        No — will use existing classrooms
+      </option>
+
+      <option value="Not sure yet">
+        Not sure yet
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- Message -->
+  <div class="f-group">
+
+    <label>Message (Optional)</label>
+
+    <textarea name="message"
+      placeholder="Tell us about your school's grade range, class sizes or any specific needs..."></textarea>
+
+  </div>
+
+  <!-- Submit -->
+  <button type="submit" class="f-submit">
+    Send Demo Request →
+  </button>
+
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Edugenius</div>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/smart-classroom/">Smart Classroom</a>
+    <a href="/3d-maths-science-labs/">3D Science Lab</a>
+    <a href="/e-library-language-lab/">E-Library</a>
+    <a href="/innovation-lab/">Innovation Lab</a>
+    <a href="/space-astronomy-lab/">Space Lab</a>
+    <a href="/contact-simple/">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2025 Edugenius Softwares LLP · Mumbai, India</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
